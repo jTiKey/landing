@@ -1,0 +1,206 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 1.125rem/1.55 'Hanken Grotesk Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One set of tokens per page. The disc's place and size (--x, --y, --d) are tokens too,
+   which is what lets it travel between pages. */
+.site {
+  --hero: clamp(600px, 100svh, 920px);
+  --gutter: clamp(20px, 5vw, 80px);
+  min-height: 100svh;
+  position: relative;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.7s, color 0.4s;
+}
+
+.site[data-page='home'] {
+  --bg: #8fc3e2;
+  --foot: #12233d;
+  --foot-ink: #e4f1f7;
+  --ink: #12233d;
+  --disc: #12233d;
+  --wdth: 88;
+  --x: 73%;
+  --y: calc(var(--hero) * 0.53);
+  --d: min(42vw, var(--hero) * 0.72);
+}
+
+.site[data-page='work'] {
+  --bg: #0c3b2e;
+  --foot: #072a20;
+  --foot-ink: #e2f2e6;
+  --ink: #e2f2e6;
+  --disc: #62d49c;
+  --wdth: 100;
+  --x: 80%;
+  --y: calc(var(--hero) * 0.7);
+  --d: min(25vw, var(--hero) * 0.42);
+}
+
+.site[data-page='music'] {
+  --bg: #220c13;
+  --foot: #15060b;
+  --foot-ink: #fbeee6;
+  --ink: #fbeee6;
+  --disc: #ff6350;
+  --wdth: 60;
+  --x: 67%;
+  --y: calc(var(--hero) * 0.58);
+  --d: min(36vw, var(--hero) * 0.6);
+}
+
+.site[data-page='extension'] {
+  --bg: #ffd23f;
+  --foot: #17130a;
+  --foot-ink: #fff6d6;
+  --ink: #17130a;
+  --disc: #17130a;
+  --wdth: 125;
+  --x: 25%;
+  --y: calc(var(--hero) * 0.53);
+  --d: min(36vw, var(--hero) * 0.62);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Anybody Variable', 'Arial Black', sans-serif;
+  font-stretch: calc(var(--wdth) * 1%);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero {
+  min-height: var(--hero);
+  padding: 110px var(--gutter) 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+.lead {
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.45;
+}
+
+.section {
+  padding: clamp(56px, 9vw, 128px) var(--gutter);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75em 1.4em;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.btn:hover {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* Small screens: every disc sits above the text, still offset differently per page. */
+@media (max-width: 760px) {
+  .site[data-page] {
+    --d: min(66vw, 300px);
+    --y: calc(92px + var(--d) / 2);
+  }
+  .site[data-page='home'] {
+    --x: 62%;
+  }
+  .site[data-page='work'] {
+    --d: min(48vw, 220px);
+    --x: 70%;
+  }
+  .site[data-page='music'] {
+    --x: 50%;
+  }
+  .site[data-page='extension'] {
+    --x: 40%;
+  }
+  .hero {
+    min-height: 0;
+    padding-top: calc(92px + var(--d) + 36px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
