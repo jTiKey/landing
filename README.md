@@ -20,3 +20,8 @@ npm run preview  # serve the build
 The address `https://jtikey.com` is set once, as `site` in `src/content.ts`.
 
 `dist/` can go on any static host at the root of a domain.
+
+## Publishing
+
+The site runs on DigitalOcean App Platform with the settings in `.do/app.yaml`. Every push to
+`master` goes live. The commands for creating and updating the app are at the top of that file.
