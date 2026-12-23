@@ -22,7 +22,7 @@ const bands = [
       <div class="intro">
         <h1>Viacheslav <br />Khromiak</h1>
         <p class="lead">
-          I build web apps with Django and Vue, release music as jTiKey, and made a Chrome extension
+          I build web apps with Django and Vue, release music as jTiKey, and made a browser extension
           that likes YouTube videos for you.
         </p>
       </div>
@@ -62,9 +62,9 @@ const bands = [
 </template>
 
 <style scoped>
-/* A daytime sky, the counterpart of the dusk on the Music page. */
+/* The navy of the shirt in the portrait, a little lighter behind it. */
 .hero {
-  background: linear-gradient(#8fc3e2, #b9dcee 50%, #e6f2f7);
+  background: radial-gradient(circle at var(--x) var(--y), #2c426a, #14223b 62%);
 }
 
 /* Fills the space left of the portrait; the name is sized to fit that width. */
@@ -163,7 +163,7 @@ h1 {
 .music {
   --b: #220c13;
   --c: #ff7a69;
-  --wdth: 60;
+  --wdth: 85;
 }
 
 .extension {

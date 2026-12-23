@@ -1,35 +1,38 @@
 <script setup lang="ts">
-import { firstTrack, links, type PageName } from '@/content'
-import { demo, playing, toggleHeart } from '@/state'
+import { computed } from 'vue'
+import { links, type PageName } from '@/content'
+import { upworkLogo } from '@/logos'
+import { demo, toggleHeart } from '@/state'
 import HeartIcon from './HeartIcon.vue'
+import RecordFace from './RecordFace.vue'
 
-defineProps<{ page: PageName }>()
+const props = defineProps<{ page: PageName; leaving: boolean }>()
+
+// The contents leave and arrive together with the page's own text.
+const face = computed(() => (props.leaving ? null : props.page))
 </script>
 
 <template>
   <!-- The one element shared by every page. It moves, resizes and recolours between them. -->
   <div class="disc">
-    <Transition name="face">
+    <Transition name="page">
       <img
-        v-if="page === 'home'"
+        v-if="face === 'home'"
         class="face portrait"
-        src="/img/portrait.jpg"
+        src="/img/portrait.webp"
         alt="Viacheslav Khromiak in a grey blazer and dark blue shirt, smiling slightly, in a bright room with plants by the windows"
         width="1200"
         height="1200"
+        fetchpriority="high"
+        decoding="sync"
       />
-      <a v-else-if="page === 'work'" class="face hire" :href="links.upwork">Hire me on Upwork</a>
+      <a v-else-if="face === 'work'" class="face hire" :href="links.upwork">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" :d="upworkLogo" /></svg>
+        Hire me on Upwork
+      </a>
+      <RecordFace v-else-if="face === 'music'" class="face" />
       <button
-        v-else-if="page === 'music'"
-        class="face listen"
-        type="button"
-        @click="playing = firstTrack"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z" /></svg>
-        Listen to {{ firstTrack.title }}
-      </button>
-      <button
-        v-else
+        v-else-if="face === 'extension'"
         class="face heart"
         :class="{ on: demo.on }"
         type="button"
@@ -95,15 +98,12 @@ defineProps<{ page: PageName }>()
 
 .hire {
   color: #0c3b2e;
-  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  gap: 0.3em;
 }
 
-.listen {
-  color: #220c13;
-}
-
-.listen svg {
-  width: 26%;
+.hire svg {
+  width: 52%;
 }
 
 .heart {
@@ -124,21 +124,7 @@ defineProps<{ page: PageName }>()
 }
 
 .hire:hover,
-.listen:hover,
 .heart:hover {
   background: rgb(255 255 255 / 0.14);
-}
-
-.face-enter-active {
-  transition: opacity 0.4s 0.35s;
-}
-
-.face-leave-active {
-  transition: opacity 0.25s;
-}
-
-.face-enter-from,
-.face-leave-to {
-  opacity: 0;
 }
 </style>

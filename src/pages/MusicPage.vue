@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { links, releases } from '@/content'
-import { playing } from '@/state'
+import { featuredTrack, links, releases } from '@/content'
+import { choose, chosen } from '@/spotify'
 </script>
 
 <template>
@@ -9,7 +9,7 @@ import { playing } from '@/state'
       <div class="intro">
         <h1>jTiKey</h1>
         <p class="lead">I write instrumental music and songs in Ableton Live, and release them under this name. Press the
-          sun to start with lightdrop.</p>
+          record to start with {{ featuredTrack.title }}.</p>
       </div>
     </section>
 
@@ -28,8 +28,8 @@ import { playing } from '@/state'
             <li v-for="track in release.tracks" :key="track.id">
               <button
                 type="button"
-                :aria-pressed="playing?.id === track.id"
-                @click="playing = track"
+                :aria-pressed="chosen?.id === track.id"
+                @click="choose(track)"
               >
                 <span>{{ track.title }}</span>
                 <span class="length">{{ track.length }}</span>
@@ -57,7 +57,7 @@ import { playing } from '@/state'
 }
 
 h1 {
-  font-size: clamp(6rem, 20vw, 19rem);
+  font-size: clamp(5.5rem, 14vw, 14rem);
   font-weight: 300;
   margin-bottom: 24px;
 }

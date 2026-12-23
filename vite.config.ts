@@ -21,6 +21,7 @@ function routeHtml(): Plugin {
         writeFileSync(
           `${dist}${path}/index.html`,
           html
+            .replace(/\s*<link rel="preload"[^>]*as="image"[^>]*>/, '')
             .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
             .replace(/(name="description" content=")[^"]*/, `$1${description}`)
             .replace(/(name="theme-color" content=")[^"]*/, `$1${color}`),

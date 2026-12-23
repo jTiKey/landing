@@ -1,5 +1,4 @@
-import { reactive, ref } from 'vue'
-import type { Track } from './content'
+import { reactive } from 'vue'
 
 let waiting: (() => void)[] = []
 
@@ -10,9 +9,6 @@ export function announcePageHidden() {
   waiting.forEach((resolve) => resolve())
   waiting = []
 }
-
-/** Track loaded in the Spotify player, or null when the player is closed. */
-export const playing = ref<Track | null>(null)
 
 /** The extension page demo: the disc is the heart, the page shows the videos. */
 export const demo = reactive({

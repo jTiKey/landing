@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { PageName } from './content'
-import { links } from './content'
 import { announcePageHidden } from './state'
 import SiteDisc from './components/SiteDisc.vue'
+import ProfileLinks from './components/ProfileLinks.vue'
 import SpotifyPlayer from './components/SpotifyPlayer.vue'
 
 const route = useRoute()
@@ -12,11 +12,20 @@ const route = useRoute()
 // The page whose design is showing. It changes only once the old page has faded out;
 // otherwise the old headings would switch to the new letter width while still visible.
 const page = ref(route.name as PageName)
+const leaving = ref(false)
+
+const year = new Date().getFullYear()
 
 function swapDesign() {
+  leaving.value = false
   page.value = route.name as PageName
   announcePageHidden()
 }
+
+// Have the portrait ready before Home is opened from another page.
+onMounted(() => {
+  new Image().src = '/img/portrait.webp'
+})
 
 // Move keyboard and screen reader focus to the new page, but not on first load.
 const main = ref<HTMLElement>()
@@ -46,21 +55,24 @@ useRouter().afterEach((to, from) => {
       </nav>
     </header>
 
-    <SiteDisc :page="page" />
+    <SiteDisc :page="page" :leaving="leaving" />
 
     <main ref="main" tabindex="-1">
       <RouterView v-slot="{ Component }">
-        <Transition name="page" mode="out-in" @after-leave="swapDesign">
+        <Transition
+          name="page"
+          mode="out-in"
+          @before-leave="leaving = true"
+          @after-leave="swapDesign"
+        >
           <component :is="Component" />
         </Transition>
       </RouterView>
     </main>
 
     <footer>
-      <a :href="links.upwork">Upwork</a>
-      <a :href="links.spotify">Spotify</a>
-      <a :href="links.store">Chrome Web Store</a>
-      <a :href="links.github">GitHub</a>
+      <ProfileLinks />
+      <small>© {{ year }}</small>
     </footer>
 
     <SpotifyPlayer />
@@ -125,37 +137,22 @@ main {
 
 footer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  padding: 40px var(--gutter) 48px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 32px var(--gutter);
   background: var(--foot);
   color: var(--foot-ink);
   transition: background-color 0.7s, color 0.7s;
 }
 
-footer a {
-  padding: 6px 0;
-}
-
-.page-enter-active {
-  transition: opacity 0.5s 0.12s ease-out;
-}
-
-.page-leave-active {
-  transition: opacity 0.22s ease-in;
-}
-
-.page-enter-from,
-.page-leave-to {
-  opacity: 0;
+footer small {
+  font-size: 1rem;
+  white-space: nowrap;
 }
 
 /* Reduced motion: the disc stops travelling, the fades stay. */
 @media (prefers-reduced-motion: reduce) {
-  .page-enter-active,
-  .page-leave-active {
-    transition: opacity 0.2s !important;
-  }
   .site,
   footer {
     transition: background-color 0.3s !important;

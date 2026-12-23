@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import { playing } from '@/state'
+import { useTemplateRef, watch } from 'vue'
+import { chosen, closePlayer, openPlayer } from '@/spotify'
+
+const host = useTemplateRef('host')
+watch(host, (element) => element && openPlayer(element))
 </script>
 
 <template>
-  <!-- Nothing is requested from Spotify until a track is chosen. -->
-  <section v-if="playing" class="player" aria-label="Spotify player">
-    <iframe
-      :key="playing.id"
-      :src="`https://open.spotify.com/embed/track/${playing.id}?theme=0`"
-      :title="`Spotify player: ${playing.title}`"
-      height="80"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    ></iframe>
-    <button type="button" aria-label="Close player" @click="playing = null">
+  <section v-if="chosen" class="player" aria-label="Spotify player">
+    <div ref="host" class="host"></div>
+    <button type="button" aria-label="Close player" @click="closePlayer">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.500" />
       </svg>
@@ -34,9 +31,15 @@ import { playing } from '@/state'
   color: #fff;
 }
 
-iframe {
+.host {
   flex: 1;
   min-width: 0;
+  height: 80px;
+}
+
+.host :deep(iframe) {
+  display: block;
+  width: 100%;
   border: 0;
   border-radius: 14px;
 }

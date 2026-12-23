@@ -17,11 +17,12 @@ const shots = [
       <div class="intro">
         <h1>Tap the heart once</h1>
         <p class="lead">
-          YouTube Auto-Like is my Chrome extension. Turn it on for a channel, and every video you
+          YouTube Auto-Like is my extension for Chrome and Edge. Turn it on for a channel, and every video you
           open from that channel is liked for you.
         </p>
         <div class="actions">
-          <a class="btn" :href="links.store">Add to Chrome for free</a>
+          <a class="btn" :href="links.store">Add to Chrome</a>
+          <a class="btn outline" :href="links.edgeStore">Add to Edge</a>
           <a :href="links.extensionSource">Read the source</a>
         </div>
       </div>
@@ -73,7 +74,7 @@ const shots = [
         <div>
           <h3>No tracking</h3>
           <p>
-            No ads, analytics or account, and nothing is sent to me.
+            Free, with no ads, analytics or account, and nothing is sent to me.
             <a :href="links.extensionPrivacy">Privacy policy</a>
           </p>
         </div>
@@ -110,6 +111,18 @@ h1 {
 
 .intro .actions {
   margin-top: 32px;
+  gap: 14px 18px;
+}
+
+.outline {
+  background: none;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.outline:hover {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .demo {

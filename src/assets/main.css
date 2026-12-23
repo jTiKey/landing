@@ -28,11 +28,11 @@ body {
 }
 
 .site[data-page='home'] {
-  --bg: #8fc3e2;
-  --foot: #12233d;
-  --foot-ink: #e4f1f7;
-  --ink: #12233d;
-  --disc: #12233d;
+  --bg: #14223b;
+  --foot: #0d172a;
+  --foot-ink: #f2ece3;
+  --ink: #f2ece3;
+  --disc: #2c426a;
   --wdth: 88;
   --x: 73%;
   --y: calc(var(--hero) * 0.53);
@@ -56,8 +56,8 @@ body {
   --foot: #15060b;
   --foot-ink: #fbeee6;
   --ink: #fbeee6;
-  --disc: #ff6350;
-  --wdth: 60;
+  --disc: #140d10;
+  --wdth: 85;
   --x: 67%;
   --y: calc(var(--hero) * 0.58);
   --d: min(36vw, var(--hero) * 0.6);
@@ -196,11 +196,30 @@ ul {
   }
 }
 
+/* Shared by the page, the disc's contents and the header name, so they move as one. */
+.page-enter-active {
+  transition: opacity 0.5s 0.12s ease-out;
+}
+
+.page-leave-active {
+  transition: opacity 0.22s ease-in;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity 0.2s !important;
   }
 }

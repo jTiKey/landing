@@ -5,11 +5,18 @@ export const links = {
   spotify: 'https://open.spotify.com/artist/1qhomfxaxZHqhYY5gWbap7',
   store:
     'https://chromewebstore.google.com/detail/youtube-auto-like/opfkjibfcppglncngcodepliienemigc',
+  edgeStore:
+    'https://microsoftedge.microsoft.com/addons/detail/youtube-autolike/hkcmmdpjjhaedbbdicngbpekpfaeehcl',
   github: 'https://github.com/jTiKey',
   extensionSite: 'https://like.jtikey.com/',
   extensionSource: 'https://github.com/jTiKey/youtube-auto-liker',
   extensionPrivacy: 'https://like.jtikey.com/privacy.html',
 }
+
+// Joined in the browser, so the whole address never appears in the published files.
+// That stops the simplest spam bots.
+const mailbox = { user: 'hello', host: 'jtikey.com' }
+export const email = () => Object.values(mailbox).join('@')
 
 export type PageName = 'home' | 'work' | 'music' | 'extension'
 
@@ -22,7 +29,7 @@ export const pages: Record<
     title: 'Viacheslav Khromiak (jTiKey)',
     description:
       'Viacheslav Khromiak builds web apps with Django and Vue, releases music as jTiKey, and makes the YouTube Auto-Like extension.',
-    color: '#8fc3e2',
+    color: '#14223b',
   },
   work: {
     path: '/work',
@@ -39,7 +46,7 @@ export const pages: Record<
   },
   extension: {
     path: '/extension',
-    title: 'YouTube Auto-Like, a Chrome extension',
+    title: 'YouTube Auto-Like for Chrome and Edge',
     description:
       'Tap the heart once, and every video you open from that channel is liked for you. Free and open source.',
     color: '#ffd23f',
@@ -168,16 +175,25 @@ export interface Track {
   length: string
 }
 
-export const firstTrack: Track = { id: '23bBfu7Ta5955HDQUEVElx', title: 'lightdrop', length: '1:34' }
+/** The track the record plays on the Music page. */
+export const featuredTrack: Track = {
+  id: '6q1EzXkRYxheKCLTzClucv',
+  title: 'Nobody’s Evening',
+  length: '2:24',
+}
 
 export const releases: { cover: string; title: string; tracks: Track[] }[] = [
-  { cover: 'lightdrop', title: 'lightdrop', tracks: [firstTrack] },
+  {
+    cover: 'lightdrop',
+    title: 'lightdrop',
+    tracks: [{ id: '23bBfu7Ta5955HDQUEVElx', title: 'lightdrop', length: '1:34' }],
+  },
   {
     cover: 'flowerain',
     title: 'flowerain',
     tracks: [
       { id: '2ZqGBSSNCslDLQmGzQWtrb', title: 'flowerain', length: '2:16' },
-      { id: '6q1EzXkRYxheKCLTzClucv', title: 'Nobody’s Evening', length: '2:24' },
+      featuredTrack,
       { id: '1a7Jcu5RGwfd1E1xqdFFP0', title: 'kryptos', length: '2:02' },
     ],
   },
