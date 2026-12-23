@@ -89,6 +89,12 @@ text {
   font: 550 5.4px 'Hanken Grotesk Variable', system-ui, sans-serif;
 }
 
+@media (max-width: 1000px) {
+  text {
+    font-size: 7.4px;
+  }
+}
+
 @keyframes turn {
   to {
     rotate: 360deg;

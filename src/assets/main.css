@@ -58,9 +58,9 @@ body {
   --ink: #fbeee6;
   --disc: #140d10;
   --wdth: 85;
-  --x: 67%;
-  --y: calc(var(--hero) * 0.58);
-  --d: min(36vw, var(--hero) * 0.6);
+  --x: 52%;
+  --y: calc(var(--hero) * 0.6);
+  --d: min(28vw, var(--hero) * 0.5);
 }
 
 .site[data-page='extension'] {
@@ -185,7 +185,9 @@ ul {
     --x: 70%;
   }
   .site[data-page='music'] {
-    --x: 50%;
+    --d: min(46vw, 270px);
+    --x: 27%;
+    --y: min(62vw, 350px);
   }
   .site[data-page='extension'] {
     --x: 40%;

@@ -13,4 +13,10 @@ npm run preview  # serve the build
 - `src/assets/main.css`: each page's colours, letter width and disc position
 - `src/components/SiteDisc.vue`: the circle shared by every page
 
+- `src/prerender.ts`: runs during the build; writes each page as full HTML with its search and
+  link preview tags, plus `sitemap.xml` and `robots.txt`
+- `public/og/`: the 1200×630 link preview images
+
+The address `https://jtikey.com` is set once, as `site` in `src/content.ts`.
+
 `dist/` can go on any static host at the root of a domain.

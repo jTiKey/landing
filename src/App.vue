@@ -49,9 +49,9 @@ useRouter().afterEach((to, from) => {
         </RouterLink>
       </Transition>
       <nav aria-label="Pages">
-        <RouterLink to="/work">Work</RouterLink>
-        <RouterLink to="/music">Music</RouterLink>
-        <RouterLink to="/extension">Extension</RouterLink>
+        <RouterLink :to="{ name: 'work' }">Work</RouterLink>
+        <RouterLink :to="{ name: 'music' }">Music</RouterLink>
+        <RouterLink :to="{ name: 'extension' }">Extension</RouterLink>
       </nav>
     </header>
 

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import InfoTip from '@/components/InfoTip.vue'
-import { contributions, email, links, projects, reviews, skills } from '@/content'
+import { contributions, links, projects, reviews, skills } from '@/content'
+import { useEmail } from '@/email'
+
+const email = useEmail()
 
 // The first review that says "Slava" gets a note explaining the name.
 const noted = reviews.findIndex((review) => review.quote.includes('Slava'))
@@ -87,7 +90,7 @@ const afterName = rest.join('Slava')
           <h3>YouTube Auto-Like</h3>
           <p>
             A Chrome and Edge extension in JavaScript that likes videos from the channels you choose.
-            <RouterLink to="/extension">Try the demo</RouterLink>
+            <RouterLink :to="{ name: 'extension' }">Try the demo</RouterLink>
           </p>
         </div>
         <div>
@@ -104,7 +107,7 @@ const afterName = rest.join('Slava')
       <h2>Have a project in mind?</h2>
       <div class="actions">
         <a class="btn" :href="links.upwork">Message me on Upwork</a>
-        <a :href="`mailto:${email()}`">Email {{ email() }}</a>
+        <a v-if="email" :href="`mailto:${email}`">Email {{ email }}</a>
         <a :href="links.github">Browse my GitHub</a>
       </div>
     </section>

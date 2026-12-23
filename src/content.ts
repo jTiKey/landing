@@ -1,5 +1,8 @@
 // All links, page metadata and lists live here, so most edits need only this file.
 
+/** Where the site is published. Canonical addresses, previews and the sitemap use it. */
+export const site = 'https://jtikey.com'
+
 export const links = {
   upwork: 'https://www.upwork.com/freelancers/~01dc262d72e1d5ae89',
   spotify: 'https://open.spotify.com/artist/1qhomfxaxZHqhYY5gWbap7',
@@ -13,43 +16,44 @@ export const links = {
   extensionPrivacy: 'https://like.jtikey.com/privacy.html',
 }
 
-// Joined in the browser, so the whole address never appears in the published files.
-// That stops the simplest spam bots.
-const mailbox = { user: 'hello', host: 'jtikey.com' }
-export const email = () => Object.values(mailbox).join('@')
-
 export type PageName = 'home' | 'work' | 'music' | 'extension'
 
 export const pages: Record<
   PageName,
-  { path: string; title: string; description: string; color: string }
+  // `preview` describes the page's link preview image, public/og/<page>.jpg
+  { path: string; title: string; description: string; color: string; preview: string }
 > = {
   home: {
     path: '/',
-    title: 'Viacheslav Khromiak (jTiKey)',
+    title: 'Viacheslav Khromiak (jTiKey), Django and Vue developer',
     description:
       'Viacheslav Khromiak builds web apps with Django and Vue, releases music as jTiKey, and makes the YouTube Auto-Like extension.',
     color: '#14223b',
+    preview: 'The name Viacheslav Khromiak beside a portrait in a circle',
   },
   work: {
-    path: '/work',
+    path: '/work/',
     title: 'Work: Viacheslav Khromiak, Django and Vue developer',
     description:
       'Full stack developer working with Django, Vue and Nuxt. Projects for Unicef Ukraine and Tradeium, client reviews, and how to hire me on Upwork.',
     color: '#0c3b2e',
+    preview: 'Django in the back, Vue in the front, on dark green',
   },
   music: {
-    path: '/music',
-    title: 'Music: jTiKey',
-    description: 'Listen to jTiKey: lightdrop, flowerain, leave-taking and more.',
+    path: '/music/',
+    title: 'jTiKey: instrumental music and songs by Viacheslav Khromiak',
+    description:
+      'Listen to jTiKey, the music of Viacheslav Khromiak: instrumentals and songs made in Ableton Live, including Nobody’s Evening, lightdrop and leave-taking.',
     color: '#143642',
+    preview: 'jTiKey sitting under red autumn leaves, next to a vinyl record',
   },
   extension: {
-    path: '/extension',
-    title: 'YouTube Auto-Like for Chrome and Edge',
+    path: '/extension/',
+    title: 'YouTube Auto-Like: free extension for Chrome and Edge',
     description:
-      'Tap the heart once, and every video you open from that channel is liked for you. Free and open source.',
+      'Tap the heart once for a channel, and every video you open from that channel is liked for you. Free and open source.',
     color: '#ffd23f',
+    preview: 'Tap the heart once: a large heart button on yellow',
   },
 }
 

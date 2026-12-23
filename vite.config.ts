@@ -1,43 +1,54 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { fileURLToPath, URL } from 'node:url'
+import { dirname } from 'node:path'
+import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 
-import { defineConfig, type Plugin } from 'vite'
+import { build, defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
-import { pages } from './src/content.ts'
 
-/** Gives each route its own HTML file, so direct links, refreshes and link previews
- *  work on any static host. */
-function routeHtml(): Plugin {
+const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
+const resolve = { alias: { '@': here('./src') } }
+
+/** After the normal build, runs src/prerender.ts to write each page as complete HTML. */
+function prerenderPages(): Plugin {
   return {
-    name: 'route-html',
+    name: 'prerender-pages',
     apply: 'build',
-    closeBundle() {
-      const dist = fileURLToPath(new URL('./dist', import.meta.url))
-      const html = readFileSync(`${dist}/index.html`, 'utf8')
-      for (const { path, title, description, color } of Object.values(pages)) {
-        if (path === '/') continue
-        mkdirSync(dist + path, { recursive: true })
-        writeFileSync(
-          `${dist}${path}/index.html`,
-          html
-            .replace(/\s*<link rel="preload"[^>]*as="image"[^>]*>/, '')
-            .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
-            .replace(/(name="description" content=")[^"]*/, `$1${description}`)
-            .replace(/(name="theme-color" content=")[^"]*/, `$1${color}`),
-        )
+    async closeBundle() {
+      const temp = here('./node_modules/.tmp/prerender')
+      await build({
+        configFile: false,
+        root: here('.'),
+        logLevel: 'warn',
+        plugins: [vue()],
+        resolve,
+        build: {
+          ssr: 'src/prerender.ts',
+          outDir: temp,
+          emptyOutDir: true,
+          copyPublicDir: false,
+          rolldownOptions: {
+            output: { entryFileNames: '[name].mjs', chunkFileNames: '[name]-[hash].mjs' },
+          },
+        },
+      })
+      const { prerender } = await import(pathToFileURL(`${temp}/prerender.mjs`).href)
+      const files: Record<string, string> = await prerender(
+        readFileSync(here('./dist/index.html'), 'utf8'),
+      )
+      for (const [name, text] of Object.entries(files)) {
+        const file = here(`./dist/${name}`)
+        mkdirSync(dirname(file), { recursive: true })
+        writeFileSync(file, text)
       }
-      writeFileSync(`${dist}/404.html`, html)
     },
   }
 }
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), vueDevTools(), routeHtml()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
-  },
+  plugins: [vue(), vueDevTools(), prerenderPages()],
+  resolve,
+  // One stylesheet for all pages, so prerendered content is never shown unstyled.
+  build: { cssCodeSplit: false },
 })
