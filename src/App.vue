@@ -195,6 +195,8 @@ main {
 }
 
 footer {
+  position: relative;
+  isolation: isolate; /* keeps the links' hover scene above the background, below the text */
   display: flex;
   justify-content: space-between;
   align-items: center;

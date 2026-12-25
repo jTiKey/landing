@@ -35,7 +35,7 @@ export const pages: Record<
     path: '/work/',
     title: 'Work: Viacheslav Khromiak, Django and Vue developer',
     description:
-      'Full stack developer working with Django, Vue and Nuxt. Projects for Unicef Ukraine and Tradeium, client reviews, and how to hire me on Upwork.',
+      'Full stack developer working with Django, Vue and Nuxt. Projects for Energetix Inc, Unicef Ukraine and Tradeium, client reviews, and how to hire me on Upwork.',
     color: '#0c3b2e',
     preview: 'Django in the back, Vue in the front, on dark green',
   },

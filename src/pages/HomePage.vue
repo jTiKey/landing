@@ -1,17 +1,26 @@
 <script setup lang="ts">
 import HeartIcon from '@/components/HeartIcon.vue'
+import IconScene from '@/components/IconScene.vue'
+import { bars, briefcase, code, headphones, heart, note, play, puzzle, star } from '@/scenes'
 
 const bands = [
   {
     name: 'work',
     title: 'Work',
-    text: 'Projects for Unicef Ukraine and Tradeium, client reviews, and where to hire me.',
+    text: 'Projects for Energetix Inc, Unicef Ukraine and Tradeium, client reviews, and where to hire me.',
+    scene: [code, briefcase, star],
   },
-  { name: 'music', title: 'Music', text: 'Tracks by jTiKey, from lightdrop to lumina.' },
+  {
+    name: 'music',
+    title: 'Music',
+    text: 'Tracks by jTiKey, from lightdrop to lumina.',
+    scene: [note, headphones, bars],
+  },
   {
     name: 'extension',
     title: 'Extension',
     text: 'YouTube Auto-Like: tap a heart once, support a channel from then on.',
+    scene: [heart, play, puzzle],
   },
 ]
 </script>
@@ -36,6 +45,7 @@ const bands = [
         :to="{ name: band.name }"
         :class="band.name"
       >
+        <IconScene class="scene" :icons="band.scene" />
         <h2>{{ band.title }}</h2>
         <p>{{ band.text }}</p>
         <span class="icon" aria-hidden="true">
@@ -86,6 +96,8 @@ h1 {
 
 .bands a {
   --icon: clamp(56px, 6vw, 88px);
+  position: relative;
+  isolation: isolate; /* keeps the scene above the band's colour, below its text */
   display: grid;
   grid-template-columns: 3fr 2fr var(--icon);
   align-items: center;
@@ -95,6 +107,30 @@ h1 {
   background: var(--b);
   color: var(--c);
   transition: background-color 0.3s;
+}
+
+/* White icons across the whole band, faint enough to read the text over. */
+.scene {
+  --from: var(--gutter);
+  --till: var(--gutter);
+  --scale: 1.7;
+  --faint: 0.14;
+}
+
+.extension .scene {
+  --faint: 0.5; /* white barely shows on yellow */
+}
+
+.bands a:focus-visible .scene {
+  --shift: 0px;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .bands a:hover .scene {
+    --shift: 0px;
+    opacity: 1;
+  }
 }
 
 /* A small disc, like the big one, that fades in with the page's icon. */
@@ -173,6 +209,9 @@ h1 {
 }
 
 @media (max-width: 760px) {
+  .scene {
+    --scale: 1.1;
+  }
   .intro {
     width: auto;
     margin: 0;
