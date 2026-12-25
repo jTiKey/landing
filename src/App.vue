@@ -105,13 +105,72 @@ nav {
 }
 
 nav a {
-  transition: box-shadow 0.3s;
-  box-shadow: inset 0 0 0 currentColor;
+  position: relative;
+  isolation: isolate;
 }
 
-nav a:hover,
-nav a.router-link-active {
-  box-shadow: inset 0 -3px 0 currentColor;
+/* Each link carries the colour of the page it opens. */
+nav a[href^='/work'] {
+  --to: #62d49c;
+}
+
+nav a[href^='/music'] {
+  --to: #ff8d7e;
+}
+
+nav a[href^='/extension'] {
+  --to: #ffd23f;
+}
+
+/* A faint disc in that colour fades in as it rises from below the word, filling a pill.
+   The pill hangs outside the link's box, so the menu's spacing is unaffected. */
+nav a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -14px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--to) 32%, transparent);
+  opacity: 0;
+  clip-path: circle(0 at 50% 100%);
+  /* Leaving: the entrance below played backwards, so the disc sinks, then fades. */
+  transition: clip-path 0.6s cubic-bezier(0.8, 0, 0.67, 1), opacity 0.45s 0.15s ease-in;
+}
+
+/* The current page keeps a line, drawn outwards from the middle. */
+nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: currentColor;
+  scale: 0 1;
+  transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+nav a.router-link-active::after {
+  scale: 1;
+}
+
+/* Touch screens would leave the hover stuck on after a tap. */
+@media (hover: hover) {
+  nav a:not(.router-link-active):hover::before {
+    opacity: 1;
+    clip-path: circle(110% at 50% 100%);
+    transition: clip-path 0.6s cubic-bezier(0.33, 0, 0.2, 1), opacity 0.45s ease-out;
+  }
+}
+
+/* Reduced motion: the pill stays put and only fades, in and out. */
+@media (prefers-reduced-motion: reduce) {
+  nav a::before {
+    clip-path: none;
+    transition: opacity 0.35s ease !important;
+  }
+
+  nav a:not(.router-link-active):hover::before {
+    clip-path: none;
+  }
 }
 
 /* The full name is in the page title right below, so the menu gets the space. */
