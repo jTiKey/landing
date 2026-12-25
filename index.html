@@ -7,6 +7,15 @@
     <meta name="theme-color" content="#14223b">
     <title>Viacheslav Khromiak (jTiKey)</title>
     <meta name="description" content="Viacheslav Khromiak builds web apps with Django and Vue, releases music as jTiKey, and makes the YouTube Auto-Like extension.">
+    <!-- Google Analytics; local runs are not counted -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-50GBHS7R56"></script>
+    <script>
+      window['ga-disable-G-50GBHS7R56'] = ['localhost', '127.0.0.1'].includes(location.hostname)
+      window.dataLayer = window.dataLayer || []
+      function gtag() { dataLayer.push(arguments) }
+      gtag('js', new Date())
+      gtag('config', 'G-50GBHS7R56')
+    </script>
   </head>
   <body>
     <div id="app"></div>
