@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ownProjects } from '@/content'
+import ProjectLink from './ProjectLink.vue'
 
 // One equal slice per project, clockwise from the top, each in the project's own colours.
 const step = (2 * Math.PI) / ownProjects.length
@@ -17,7 +18,7 @@ const slices = ownProjects.map((project, i) => ({
 <template>
   <!-- Repeats the links in the list beside it, so only that list is read out or tabbed to. -->
   <svg viewBox="0 0 100 100" aria-hidden="true">
-    <a v-for="slice in slices" :key="slice.title" :href="slice.url" tabindex="-1">
+    <ProjectLink v-for="slice in slices" :key="slice.title" :url="slice.url" tabindex="-1">
       <path :d="slice.shape" :fill="slice.color" />
       <path
         class="icon"
@@ -25,7 +26,7 @@ const slices = ownProjects.map((project, i) => ({
         :stroke="slice.iconColor"
         :transform="`translate(${slice.middle}) translate(-12 -12)`"
       />
-    </a>
+    </ProjectLink>
   </svg>
 </template>
 

@@ -68,6 +68,19 @@ const about: Record<PageName, object[]> = {
       author: { '@id': person['@id'] },
     },
   ],
+  emotes: [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Runeterra Emote Disabler',
+      description: pages.emotes.description,
+      url: site + pages.emotes.path,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Windows',
+      downloadUrl: links.emotesDownload,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      author: { '@id': person['@id'] },
+    },
+  ],
 }
 
 /** Sends visitors and search engines from a page's old address to its new one. */

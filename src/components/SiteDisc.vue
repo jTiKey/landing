@@ -2,6 +2,8 @@
 import { computed } from 'vue'
 import { links, type PageName } from '@/content'
 import { upworkLogo } from '@/logos'
+import { match, startMatch } from '@/state'
+import EmoteFace from './EmoteFace.vue'
 import ProjectsFace from './ProjectsFace.vue'
 import RecordFace from './RecordFace.vue'
 
@@ -31,6 +33,16 @@ const face = computed(() => (props.leaving ? null : props.page))
       </a>
       <RecordFace v-else-if="face === 'music'" class="face" />
       <ProjectsFace v-else-if="face === 'projects'" class="face" />
+      <button
+        v-else-if="face === 'emotes'"
+        class="face emote"
+        type="button"
+        aria-label="Play the match again"
+        title="Play the match again"
+        @click="startMatch"
+      >
+        <EmoteFace :mood="match.mood" />
+      </button>
     </Transition>
   </div>
 </template>
@@ -83,6 +95,14 @@ const face = computed(() => (props.leaving ? null : props.page))
 .portrait {
   padding: 0;
   object-fit: cover;
+}
+
+.emote {
+  padding: 0;
+}
+
+.emote svg {
+  width: 100%;
 }
 
 .hire {

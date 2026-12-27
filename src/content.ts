@@ -17,9 +17,14 @@ export const links = {
   extensionPrivacy: 'https://like.jtikey.com/privacy.html',
   sky: 'https://sky.jtikey.com/',
   skyZodiacs: 'https://sky.jtikey.com/zodiacs.html',
+  // Always the newest release, as long as its file keeps this name.
+  emotesDownload:
+    'https://github.com/jTiKey/RuneterraEmoteDisabler/releases/latest/download/EmoteDisabler.exe',
+  emotesSource: 'https://github.com/jTiKey/RuneterraEmoteDisabler',
+  emotesHelp: 'https://github.com/jTiKey/RuneterraEmoteDisabler#troubleshooting',
 }
 
-export type PageName = 'home' | 'work' | 'music' | 'projects'
+export type PageName = 'home' | 'work' | 'music' | 'projects' | 'emotes'
 
 export const pages: Record<
   PageName,
@@ -54,9 +59,17 @@ export const pages: Record<
     path: '/projects/',
     title: 'Projects: YouTube Auto-Like and True Sky Chart',
     description:
-      'Free projects by Viacheslav Khromiak: YouTube Auto-Like, an extension for Chrome and Edge, and True Sky Chart, a live zodiac wheel with birth charts.',
+      'Free projects by Viacheslav Khromiak: YouTube Auto-Like for Chrome and Edge, True Sky Chart, a live zodiac wheel, and Runeterra Emote Disabler for Windows.',
     color: '#e9e6df',
     preview: 'My own projects: a list of three beside a circle with a slice for each',
+  },
+  emotes: {
+    path: '/projects/emote-disabler/',
+    title: 'Runeterra Emote Disabler: mute emotes in every match',
+    description:
+      'Free Windows app that mutes your opponent’s emotes at the start of every Legends of Runeterra match. Open source, with nothing to install.',
+    color: '#000000',
+    preview: 'Runeterra Emote Disabler beside a white face with a crossed mouth, on black',
   },
 }
 
@@ -97,7 +110,8 @@ export const projects: {
   },
 ]
 
-/** The overview at the top of the Projects page. A `url` starting with # is a section there.
+/** The overview at the top of the Projects page. A `url` starting with # is a section there,
+    and one starting with / is another page of this site.
     Each project also gets a slice of the page's disc, in its own colours. */
 export const ownProjects: {
   title: string
@@ -125,13 +139,27 @@ export const ownProjects: {
   },
   {
     title: 'Runeterra Emote Disabler',
-    text: 'Python script that turns off emotes in Legends of Runeterra',
-    url: 'https://github.com/jTiKey/RuneterraEmoteDisabler',
+    text: 'Windows app that mutes your opponent’s emotes in every match',
+    url: pages.emotes.path,
     icon: muted,
     color: '#1c1d20',
     iconColor: '#e9e6df',
   },
 ]
+
+/** What the Emote Disabler's face can show, in the words the app itself uses. */
+export type Mood = 'asleep' | 'worried' | 'ready' | 'muting' | 'muted'
+
+export const moods: Record<Mood, { title: string; text: string }> = {
+  asleep: { title: 'Waiting for the game', text: 'Start Legends of Runeterra whenever you like.' },
+  worried: { title: 'The game API is off', text: 'Turn it on in the game’s options.' },
+  ready: { title: 'Ready', text: 'Your next opponent will be muted.' },
+  muting: {
+    title: 'Muting opponent',
+    text: 'This takes 10 to 15 seconds after a match starts.',
+  },
+  muted: { title: 'Opponent muted', text: 'Nothing left to do in this match.' },
+}
 
 // Word-for-word excerpts from reviews on the Upwork profile.
 export const reviews = [

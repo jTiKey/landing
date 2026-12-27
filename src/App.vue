@@ -51,7 +51,12 @@ useRouter().afterEach((to, from) => {
       <nav aria-label="Pages">
         <RouterLink :to="{ name: 'work' }">Work</RouterLink>
         <RouterLink :to="{ name: 'music' }">Music</RouterLink>
-        <RouterLink :to="{ name: 'projects' }">Projects</RouterLink>
+        <!-- Stays marked on a single project's page. -->
+        <RouterLink
+          :to="{ name: 'projects' }"
+          :class="{ 'router-link-active': route.name === 'emotes' }"
+          >Projects</RouterLink
+        >
       </nav>
     </header>
 

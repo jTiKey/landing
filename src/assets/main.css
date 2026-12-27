@@ -75,6 +75,18 @@ body {
   --d: min(36vw, var(--hero) * 0.62);
 }
 
+.site[data-page='emotes'] {
+  --bg: #000;
+  --foot: #000;
+  --foot-ink: #fff;
+  --ink: #fff;
+  --disc: #fff;
+  --wdth: 75;
+  --x: 75%;
+  --y: calc(var(--hero) * 0.47);
+  --d: min(34vw, var(--hero) * 0.56);
+}
+
 h1,
 h2,
 h3 {
@@ -191,6 +203,10 @@ ul {
   }
   .site[data-page='projects'] {
     --x: 40%;
+  }
+  .site[data-page='emotes'] {
+    --d: min(48vw, 220px);
+    --x: 32%;
   }
   .hero {
     min-height: 0;

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { links, ownProjects } from '@/content'
 import { demo, openVideo, toggleHeart } from '@/state'
+import EmoteFace from '@/components/EmoteFace.vue'
 import HeartIcon from '@/components/HeartIcon.vue'
+import ProjectLink from '@/components/ProjectLink.vue'
 
 const shots = [
   { n: 3, alt: 'The like button turns gold when the extension liked a video, in light and dark theme' },
@@ -18,11 +20,11 @@ const shots = [
         <h1>My projects</h1>
         <ul class="overview">
           <li v-for="project in ownProjects" :key="project.title">
-            <a :href="project.url">
+            <ProjectLink :url="project.url">
               <h2>{{ project.title }}</h2>
               <p>{{ project.text }}</p>
-              <span class="arrow" aria-hidden="true">{{ project.url.startsWith('#') ? '↓' : '↗' }}</span>
-            </a>
+              <span class="arrow" aria-hidden="true">{{ project.url.startsWith('#') ? '↓' : '→' }}</span>
+            </ProjectLink>
           </li>
         </ul>
       </div>
@@ -133,6 +135,21 @@ const shots = [
           loading="lazy"
         />
       </a>
+    </section>
+
+    <section class="section emotes">
+      <EmoteFace mood="muted" />
+      <div>
+        <h2>Runeterra Emote Disabler</h2>
+        <p class="lead">
+          A Windows app that mutes your opponent’s emotes at the start of every Legends of Runeterra
+          match. Open it, leave it running, and play.
+        </p>
+        <div class="actions">
+          <RouterLink class="btn" :to="{ name: 'emotes' }">See how it works</RouterLink>
+          <a :href="links.emotesDownload">Download for Windows</a>
+        </div>
+      </div>
     </section>
   </div>
 </template>
@@ -315,16 +332,46 @@ h1 {
   box-shadow: 0 0 0 1px rgb(230 237 240 / 0.2);
 }
 
+/* Black and white, like the app. */
+.emotes {
+  --paper: #000;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px 64px;
+  align-items: center;
+  background: #000;
+  color: #fff;
+}
+
+.emotes svg {
+  justify-self: center;
+  width: min(100%, 300px);
+}
+
+.emotes .lead {
+  margin: 20px 0 28px;
+}
+
+.emotes .btn {
+  background: #fff;
+  color: #000;
+}
+
 @media (max-width: 760px) {
   .intro {
     margin: 0;
   }
   .demo,
-  .sky {
+  .sky,
+  .emotes {
     grid-template-columns: 1fr;
   }
   .try p {
     min-height: 0;
+  }
+  .emotes svg {
+    justify-self: start;
+    width: 160px;
   }
 }
 </style>

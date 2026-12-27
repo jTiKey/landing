@@ -15,6 +15,11 @@ export function createSiteRouter() {
         name: 'projects',
         component: () => import('./pages/ProjectsPage.vue'),
       },
+      {
+        path: pages.emotes.path,
+        name: 'emotes',
+        component: () => import('./pages/EmotesPage.vue'),
+      },
       // The Projects page's address before it had more than the extension.
       { path: '/extension/', redirect: { name: 'projects', hash: '#auto-like' } },
       { path: '/:rest(.*)*', redirect: '/' },

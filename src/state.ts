@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import type { Mood } from './content'
 
 let waiting: (() => void)[] = []
 
@@ -35,4 +36,21 @@ export function openVideo(index: number) {
 
 function likeCurrent() {
   demo.videos[demo.current]!.liked = true
+}
+
+/** The Emote Disabler page's disc plays a short match: ready, muting, muted. */
+export const match = reactive<{ mood: Mood }>({ mood: 'ready' })
+let timers: ReturnType<typeof setTimeout>[] = []
+
+export function startMatch() {
+  stopMatch()
+  timers = [
+    setTimeout(() => (match.mood = 'muting'), 1400),
+    setTimeout(() => (match.mood = 'muted'), 3800),
+  ]
+}
+
+export function stopMatch() {
+  timers.forEach(clearTimeout)
+  match.mood = 'ready'
 }
