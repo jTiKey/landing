@@ -106,7 +106,7 @@ const shots = [
       </div>
       <p class="note">
         Not affiliated with YouTube or Google. More on
-        <a :href="links.extensionSite">the extension’s own site</a>.
+        <a :href="links.extensionSite">the extension’s own page</a>.
       </p>
     </section>
 

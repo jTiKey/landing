@@ -146,7 +146,11 @@ export async function prerender(template: string) {
     'sitemap.xml': [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...Object.values(pages).map(({ path }) => `  <url><loc>${site}${path}</loc></url>`),
+      ...[
+        ...Object.values(pages).map(({ path }) => path),
+        links.extensionSite,
+        links.extensionPrivacy,
+      ].map((path) => `  <url><loc>${site}${path}</loc></url>`),
       '</urlset>\n',
     ].join('\n'),
   }

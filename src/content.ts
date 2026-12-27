@@ -12,9 +12,10 @@ export const links = {
   edgeStore:
     'https://microsoftedge.microsoft.com/addons/detail/youtube-autolike/hkcmmdpjjhaedbbdicngbpekpfaeehcl',
   github: 'https://github.com/jTiKey',
-  extensionSite: 'https://like.jtikey.com/',
+  // Plain HTML pages in public/like/, outside the Vue app.
+  extensionSite: '/like/',
   extensionSource: 'https://github.com/jTiKey/youtube-auto-liker',
-  extensionPrivacy: 'https://like.jtikey.com/privacy.html',
+  extensionPrivacy: '/like/privacy/',
   sky: 'https://sky.jtikey.com/',
   skyZodiacs: 'https://sky.jtikey.com/zodiacs.html',
   // Always the newest release, as long as its file keeps this name.
