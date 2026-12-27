@@ -118,12 +118,6 @@ onBeforeUnmount(stopMatch)
 
 h1 {
   font-size: clamp(2.9rem, 7.4vw, 7.2rem);
-  font-weight: 900;
-}
-
-/* The title's narrow letters are hard to read this small. */
-h3 {
-  font-stretch: 100%;
 }
 
 .intro .lead {

@@ -69,7 +69,7 @@ body {
   --foot-ink: #e9e6df;
   --ink: #1c1d20;
   --disc: #1c1d20;
-  --wdth: 125;
+  --wdth: 100;
   --x: 25%;
   --y: calc(var(--hero) * 0.53);
   --d: min(36vw, var(--hero) * 0.62);
@@ -81,7 +81,7 @@ body {
   --foot-ink: #fff;
   --ink: #fff;
   --disc: #fff;
-  --wdth: 75;
+  --wdth: 90;
   --x: 75%;
   --y: calc(var(--hero) * 0.47);
   --d: min(34vw, var(--hero) * 0.56);
@@ -92,9 +92,9 @@ h2,
 h3 {
   font-family: 'Anybody Variable', 'Arial Black', sans-serif;
   font-stretch: calc(var(--wdth) * 1%);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
 }

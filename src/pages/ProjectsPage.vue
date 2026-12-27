@@ -161,7 +161,6 @@ const shots = [
 
 h1 {
   font-size: clamp(2.7rem, 6.200vw, 6rem);
-  font-weight: 900;
   margin-bottom: 28px;
 }
 

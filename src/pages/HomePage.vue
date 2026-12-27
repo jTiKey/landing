@@ -206,7 +206,7 @@ h1 {
 .projects {
   --b: #e9e6df;
   --c: #1c1d20;
-  --wdth: 125;
+  --wdth: 100;
 }
 
 @media (max-width: 760px) {
