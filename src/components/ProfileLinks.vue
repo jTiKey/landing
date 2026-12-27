@@ -21,7 +21,8 @@ import {
 } from '@/scenes'
 import IconScene from './IconScene.vue'
 
-// Hover tints: Work, Music and Extension colours where a link matches a page, else Home's blue.
+// Hover tints: Work and Music colours where a link matches a page, Auto-Like's yellow for its
+// store, else Home's blue.
 // Logo shapes from Simple Icons (simpleicons.org, CC0). The envelope is our own.
 const email = useEmail()
 const profiles = computed(() => [

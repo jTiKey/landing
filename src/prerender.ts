@@ -43,20 +43,45 @@ const about: Record<PageName, object[]> = {
       ),
     },
   ],
-  extension: [
+  projects: [
     {
       '@type': 'SoftwareApplication',
       name: 'YouTube Auto-Like',
-      description: pages.extension.description,
-      url: site + pages.extension.path,
+      description:
+        'Tap the heart once for a channel, and every video you open from that channel is liked for you. Free and open source.',
+      url: `${site}${pages.projects.path}#auto-like`,
       applicationCategory: 'BrowserApplication',
       operatingSystem: 'Chrome, Edge',
       downloadUrl: [links.store, links.edgeStore],
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
       author: { '@id': person['@id'] },
     },
+    {
+      '@type': 'WebApplication',
+      name: 'True Sky Chart',
+      description:
+        'Interactive zodiac wheel with planet positions, birth charts, transits, aspects and houses in the Western, Vedic and true sidereal zodiacs.',
+      url: links.sky,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      author: { '@id': person['@id'] },
+    },
   ],
 }
+
+/** Sends visitors and search engines from a page's old address to its new one. */
+const moved = (to: string) => `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Moved</title>
+    <meta http-equiv="refresh" content="0; url=${to}">
+    <link rel="canonical" href="${site}${to.split('#')[0]}">
+  </head>
+  <body><a href="${to}">This page has moved</a></body>
+</html>
+`
 
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -103,6 +128,7 @@ export async function prerender(template: string) {
   const files: Record<string, string> = {
     // An unknown address opens Home in the browser, but should not be indexed.
     '404.html': template.replace('</head>', '  <meta name="robots" content="noindex">\n  </head>'),
+    'extension/index.html': moved(`${pages.projects.path}#auto-like`),
     'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`,
     'sitemap.xml': [
       '<?xml version="1.0" encoding="UTF-8"?>',

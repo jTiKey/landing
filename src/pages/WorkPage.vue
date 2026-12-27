@@ -90,7 +90,14 @@ const afterName = rest.join('Slava')
           <h3>YouTube Auto-Like</h3>
           <p>
             A Chrome and Edge extension in JavaScript that likes videos from the channels you choose.
-            <RouterLink :to="{ name: 'extension' }">Try the demo</RouterLink>
+            <RouterLink :to="{ name: 'projects', hash: '#auto-like' }">Try the demo</RouterLink>
+          </p>
+        </div>
+        <div>
+          <h3>True Sky Chart</h3>
+          <p>
+            A live zodiac wheel with planet positions and birth charts, in the browser.
+            <a :href="links.sky">Open the chart</a>
           </p>
         </div>
         <div>

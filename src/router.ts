@@ -11,16 +11,18 @@ export function createSiteRouter() {
       { path: pages.work.path, name: 'work', component: () => import('./pages/WorkPage.vue') },
       { path: pages.music.path, name: 'music', component: () => import('./pages/MusicPage.vue') },
       {
-        path: pages.extension.path,
-        name: 'extension',
-        component: () => import('./pages/ExtensionPage.vue'),
+        path: pages.projects.path,
+        name: 'projects',
+        component: () => import('./pages/ProjectsPage.vue'),
       },
+      // The Projects page's address before it had more than the extension.
+      { path: '/extension/', redirect: { name: 'projects', hash: '#auto-like' } },
       { path: '/:rest(.*)*', redirect: '/' },
     ],
     async scrollBehavior(to, from, saved) {
       // Hold the scroll position until the old page is out of sight, so it never jumps.
       if (from.name && from.name !== to.name) await pageHidden()
-      return saved ?? { top: 0 }
+      return saved ?? (to.hash ? { el: to.hash } : { top: 0 })
     },
   })
 

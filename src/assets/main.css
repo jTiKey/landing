@@ -63,12 +63,12 @@ body {
   --d: min(28vw, var(--hero) * 0.5);
 }
 
-.site[data-page='extension'] {
-  --bg: #ffd23f;
-  --foot: #17130a;
-  --foot-ink: #fff6d6;
-  --ink: #17130a;
-  --disc: #17130a;
+.site[data-page='projects'] {
+  --bg: #e9e6df;
+  --foot: #1c1d20;
+  --foot-ink: #e9e6df;
+  --ink: #1c1d20;
+  --disc: #1c1d20;
   --wdth: 125;
   --x: 25%;
   --y: calc(var(--hero) * 0.53);
@@ -189,7 +189,7 @@ ul {
     --x: 27%;
     --y: min(62vw, 350px);
   }
-  .site[data-page='extension'] {
+  .site[data-page='projects'] {
     --x: 40%;
   }
   .hero {

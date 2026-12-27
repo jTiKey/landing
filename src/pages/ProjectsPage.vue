@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { links } from '@/content'
+import { links, ownProjects } from '@/content'
 import { demo, openVideo, toggleHeart } from '@/state'
 import HeartIcon from '@/components/HeartIcon.vue'
 
@@ -15,10 +15,25 @@ const shots = [
   <div>
     <section class="hero">
       <div class="intro">
-        <h1>Tap the heart once</h1>
+        <h1>My projects</h1>
+        <ul class="overview">
+          <li v-for="project in ownProjects" :key="project.title">
+            <a :href="project.url">
+              <h2>{{ project.title }}</h2>
+              <p>{{ project.text }}</p>
+              <span class="arrow" aria-hidden="true">{{ project.url.startsWith('#') ? '↓' : '↗' }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="auto-like" class="section demo">
+      <div class="about">
+        <h2>YouTube Auto-Like</h2>
         <p class="lead">
-          YouTube Auto-Like is my extension for Chrome and Edge. Turn it on for a channel, and every video you
-          open from that channel is liked for you.
+          My extension for Chrome and Edge. Tap the heart once for a channel, and every video you open
+          from that channel is liked for you.
         </p>
         <div class="actions">
           <a class="btn" :href="links.store">Add to Chrome</a>
@@ -26,18 +41,15 @@ const shots = [
           <a :href="links.extensionSource">Read the source</a>
         </div>
       </div>
-    </section>
-
-    <section class="section demo">
-      <div>
-        <h2>Try it here</h2>
+      <div class="try">
+        <h3>Try it here</h3>
         <p aria-live="polite">
           <template v-if="demo.on">
-            The heart is on. Open another video and watch it get liked.
+            Auto-like is on. Open another video and watch it get liked.
           </template>
           <template v-else>
-            The heart is off, so opening a video does nothing extra. Tap the big heart above, or turn
-            it on here.
+            Auto-like is off, so opening a video does nothing extra. Turn it on, then open another
+            one.
           </template>
         </p>
         <button class="btn" type="button" :aria-pressed="demo.on" @click="toggleHeart">
@@ -60,7 +72,7 @@ const shots = [
       </ul>
     </section>
 
-    <section class="section">
+    <section class="section more">
       <h2>It stays out of your way</h2>
       <div class="facts">
         <div>
@@ -95,6 +107,33 @@ const shots = [
         <a :href="links.extensionSite">the extension’s own site</a>.
       </p>
     </section>
+
+    <section id="sky" class="section sky">
+      <div>
+        <h2>True Sky Chart</h2>
+        <p class="lead">
+          A zodiac wheel that shows where the Sun, Moon and planets are now, or on any date from 1600
+          to 2400, with their aspects, retrogrades and houses.
+        </p>
+        <p>
+          Add a birth chart to see it on its own or together with the current sky, in the Western,
+          Vedic or true sidereal zodiac.
+        </p>
+        <div class="actions">
+          <a class="btn" :href="links.sky">Open the chart</a>
+          <a :href="links.skyZodiacs">How the three zodiacs differ</a>
+        </div>
+      </div>
+      <a :href="links.sky">
+        <img
+          src="/img/projects/sky.webp"
+          alt="True Sky Chart: a coloured zodiac wheel with planets joined by aspect lines, beside a table of their positions"
+          width="1200"
+          height="750"
+          loading="lazy"
+        />
+      </a>
+    </section>
   </div>
 </template>
 
@@ -109,20 +148,35 @@ h1 {
   margin-bottom: 28px;
 }
 
-.intro .actions {
-  margin-top: 32px;
-  gap: 14px 18px;
+.overview a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 2px solid var(--ink);
+  text-decoration: none;
 }
 
-.outline {
-  background: none;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 2px var(--ink);
+.overview h2 {
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.2;
 }
 
-.outline:hover {
-  background: var(--ink);
-  color: var(--bg);
+.overview p {
+  grid-column: 1;
+  line-height: 1.4;
+}
+
+.overview a:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.arrow {
+  grid-area: 1 / 2 / span 2;
+  font-size: 1.6rem;
+  line-height: 1;
 }
 
 .demo {
@@ -134,8 +188,28 @@ h1 {
   color: #fff6d6;
 }
 
-.demo p {
+.about {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+}
+
+.about .lead {
   margin: 20px 0 28px;
+}
+
+.demo .btn.outline {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.demo .btn.outline:hover {
+  background: #fff6d6;
+  color: #17130a;
+}
+
+.try p {
+  margin: 14px 0 28px;
   min-height: 4.7em;
 }
 
@@ -178,6 +252,12 @@ h1 {
   opacity: 1;
 }
 
+/* Auto-Like's yellow, for the rest of its story. */
+.more {
+  background: #ffd23f;
+  color: #17130a;
+}
+
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
@@ -205,14 +285,45 @@ h1 {
   margin-top: 40px;
 }
 
+/* The chart's own night blue and gold. */
+.sky {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px 64px;
+  align-items: center;
+  background: #10202b;
+  color: #e6edf0;
+}
+
+.sky .lead {
+  margin: 20px 0 16px;
+}
+
+.sky .actions {
+  margin-top: 28px;
+}
+
+.sky .btn {
+  background: #f0b541;
+  color: #10202b;
+}
+
+.sky img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgb(230 237 240 / 0.2);
+}
+
 @media (max-width: 760px) {
   .intro {
     margin: 0;
   }
-  .demo {
+  .demo,
+  .sky {
     grid-template-columns: 1fr;
   }
-  .demo p {
+  .try p {
     min-height: 0;
   }
 }

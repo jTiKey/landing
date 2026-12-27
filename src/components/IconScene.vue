@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Faint icons scattered behind a link. The parent places it with --from, --till, --scale and
-// --faint, and shows it on hover by setting opacity to 1 and --shift to 0px.
+// Faint icons scattered behind a link. The parent places it with --from, --till, --scale,
+// --faint and --line (its colour), and shows it on hover by setting opacity to 1 and --shift to 0px.
 defineProps<{ icons: string[] }>()
 
 // Where they sit: across and down the free area (0 to 1), size, tilt.
@@ -56,7 +56,7 @@ svg {
   height: var(--size);
   margin: calc(var(--size) / -2);
   fill: none;
-  stroke: #fff;
+  stroke: var(--line, #fff);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;

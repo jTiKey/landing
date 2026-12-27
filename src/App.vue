@@ -51,7 +51,7 @@ useRouter().afterEach((to, from) => {
       <nav aria-label="Pages">
         <RouterLink :to="{ name: 'work' }">Work</RouterLink>
         <RouterLink :to="{ name: 'music' }">Music</RouterLink>
-        <RouterLink :to="{ name: 'extension' }">Extension</RouterLink>
+        <RouterLink :to="{ name: 'projects' }">Projects</RouterLink>
       </nav>
     </header>
 
@@ -118,11 +118,17 @@ nav a[href^='/music'] {
   --to: #ff8d7e;
 }
 
-nav a[href^='/extension'] {
-  --to: #ffd23f;
+nav a[href^='/projects'] {
+  --to: #e9e6df;
 }
 
-/* A faint disc in that colour fades in as it rises from below the word, filling a pill.
+/* Its own page has that same colour as background, where the pill would vanish. */
+.site[data-page='projects'] nav a.router-link-active {
+  --to: var(--ink);
+}
+
+/* A faint disc in that colour fades in as it rises from below the word, filling a pill,
+   on hover and for as long as the link's page is open.
    The pill hangs outside the link's box, so the menu's spacing is unaffected. */
 nav a::before {
   content: '';
@@ -137,24 +143,15 @@ nav a::before {
   transition: clip-path 0.6s cubic-bezier(0.8, 0, 0.67, 1), opacity 0.45s 0.15s ease-in;
 }
 
-/* The current page keeps a line, drawn outwards from the middle. */
-nav a::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: currentColor;
-  scale: 0 1;
-  transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-nav a.router-link-active::after {
-  scale: 1;
+nav a.router-link-active::before {
+  opacity: 1;
+  clip-path: circle(110% at 50% 100%);
+  transition: clip-path 0.6s cubic-bezier(0.33, 0, 0.2, 1), opacity 0.45s ease-out;
 }
 
 /* Touch screens would leave the hover stuck on after a tap. */
 @media (hover: hover) {
-  nav a:not(.router-link-active):hover::before {
+  nav a:hover::before {
     opacity: 1;
     clip-path: circle(110% at 50% 100%);
     transition: clip-path 0.6s cubic-bezier(0.33, 0, 0.2, 1), opacity 0.45s ease-out;
@@ -168,7 +165,8 @@ nav a.router-link-active::after {
     transition: opacity 0.35s ease !important;
   }
 
-  nav a:not(.router-link-active):hover::before {
+  nav a.router-link-active::before,
+  nav a:hover::before {
     clip-path: none;
   }
 }
@@ -187,6 +185,9 @@ nav a.router-link-active::after {
   }
   nav {
     gap: 11px;
+  }
+  nav a::before {
+    inset: 0 -8px;
   }
 }
 

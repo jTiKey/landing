@@ -2,8 +2,7 @@
 import { computed } from 'vue'
 import { links, type PageName } from '@/content'
 import { upworkLogo } from '@/logos'
-import { demo, toggleHeart } from '@/state'
-import HeartIcon from './HeartIcon.vue'
+import ProjectsFace from './ProjectsFace.vue'
 import RecordFace from './RecordFace.vue'
 
 const props = defineProps<{ page: PageName; leaving: boolean }>()
@@ -31,17 +30,7 @@ const face = computed(() => (props.leaving ? null : props.page))
         Hire me on Upwork
       </a>
       <RecordFace v-else-if="face === 'music'" class="face" />
-      <button
-        v-else-if="face === 'extension'"
-        class="face heart"
-        :class="{ on: demo.on }"
-        type="button"
-        :aria-pressed="demo.on"
-        @click="toggleHeart"
-      >
-        <HeartIcon />
-        {{ demo.on ? 'Auto-like is on' : 'Tap to auto-like' }}
-      </button>
+      <ProjectsFace v-else-if="face === 'projects'" class="face" />
     </Transition>
   </div>
 </template>
@@ -106,25 +95,7 @@ const face = computed(() => (props.leaving ? null : props.page))
   width: 52%;
 }
 
-.heart {
-  color: #fff6d6;
-}
-
-.heart svg {
-  width: 56%;
-  transition: scale 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
-}
-
-.heart.on {
-  color: #ffd23f;
-}
-
-.heart.on svg {
-  scale: 1.12;
-}
-
-.hire:hover,
-.heart:hover {
+.hire:hover {
   background: rgb(255 255 255 / 0.14);
 }
 </style>

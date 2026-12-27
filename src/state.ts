@@ -10,7 +10,7 @@ export function announcePageHidden() {
   waiting = []
 }
 
-/** The extension page demo: the disc is the heart, the page shows the videos. */
+/** The Auto-Like demo on the Projects page: a switch and the videos it likes. */
 export const demo = reactive({
   on: false,
   current: 0,

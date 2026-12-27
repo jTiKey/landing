@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import HeartIcon from '@/components/HeartIcon.vue'
 import IconScene from '@/components/IconScene.vue'
-import { bars, briefcase, code, headphones, heart, note, play, puzzle, star } from '@/scenes'
+import { bars, briefcase, code, headphones, heart, note, orbit, puzzle, star } from '@/scenes'
 
 const bands = [
   {
@@ -17,10 +16,10 @@ const bands = [
     scene: [note, headphones, bars],
   },
   {
-    name: 'extension',
-    title: 'Extension',
-    text: 'YouTube Auto-Like: tap a heart once, support a channel from then on.',
-    scene: [heart, play, puzzle],
+    name: 'projects',
+    title: 'Projects',
+    text: 'YouTube Auto-Like, a browser extension, and True Sky Chart, a live zodiac wheel.',
+    scene: [puzzle, heart, orbit],
   },
 ]
 </script>
@@ -31,8 +30,8 @@ const bands = [
       <div class="intro">
         <h1>Viacheslav <br />Khromiak</h1>
         <p class="lead">
-          I build web apps with Django and Vue, release music as jTiKey, and made a browser extension
-          that likes YouTube videos for you.
+          I build web apps with Django and Vue, release music as jTiKey, and make projects of my
+          own: a YouTube extension and a live zodiac wheel.
         </p>
       </div>
     </section>
@@ -64,7 +63,9 @@ const bands = [
             <circle cx="6" cy="18" r="3" fill="currentColor" />
             <circle cx="17" cy="16" r="3" fill="currentColor" />
           </svg>
-          <HeartIcon v-else />
+          <svg v-else viewBox="0 0 24 24">
+            <path :d="puzzle" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
         </span>
       </RouterLink>
     </nav>
@@ -117,8 +118,8 @@ h1 {
   --faint: 0.14;
 }
 
-.extension .scene {
-  --faint: 0.5; /* white barely shows on yellow */
+.projects .scene {
+  --line: #1c1d20; /* white would not show on the light band */
 }
 
 .bands a:focus-visible .scene {
@@ -202,9 +203,9 @@ h1 {
   --wdth: 85;
 }
 
-.extension {
-  --b: #ffd23f;
-  --c: #17130a;
+.projects {
+  --b: #e9e6df;
+  --c: #1c1d20;
   --wdth: 125;
 }
 
@@ -222,7 +223,7 @@ h1 {
     column-gap: 12px;
   }
   .bands h2 {
-    font-size: min(10vw, 4rem); /* leaves room for the icon beside “Extension” */
+    font-size: min(10vw, 4rem); /* leaves room for the icon beside “Projects” */
   }
   .bands p {
     grid-row: 2;

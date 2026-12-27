@@ -1,4 +1,5 @@
 // All links, page metadata and lists live here, so most edits need only this file.
+import { heart, muted, orbit } from './scenes'
 
 /** Where the site is published. Canonical addresses, previews and the sitemap use it. */
 export const site = 'https://jtikey.com'
@@ -14,9 +15,11 @@ export const links = {
   extensionSite: 'https://like.jtikey.com/',
   extensionSource: 'https://github.com/jTiKey/youtube-auto-liker',
   extensionPrivacy: 'https://like.jtikey.com/privacy.html',
+  sky: 'https://sky.jtikey.com/',
+  skyZodiacs: 'https://sky.jtikey.com/zodiacs.html',
 }
 
-export type PageName = 'home' | 'work' | 'music' | 'extension'
+export type PageName = 'home' | 'work' | 'music' | 'projects'
 
 export const pages: Record<
   PageName,
@@ -27,7 +30,7 @@ export const pages: Record<
     path: '/',
     title: 'Viacheslav Khromiak (jTiKey), Django and Vue developer',
     description:
-      'Viacheslav Khromiak builds web apps with Django and Vue, releases music as jTiKey, and makes the YouTube Auto-Like extension.',
+      'Viacheslav Khromiak builds web apps with Django and Vue, releases music as jTiKey, and makes YouTube Auto-Like and True Sky Chart.',
     color: '#14223b',
     preview: 'The name Viacheslav Khromiak beside a portrait in a circle',
   },
@@ -47,16 +50,17 @@ export const pages: Record<
     color: '#143642',
     preview: 'jTiKey sitting under red autumn leaves, next to a vinyl record',
   },
-  extension: {
-    path: '/extension/',
-    title: 'YouTube Auto-Like: free extension for Chrome and Edge',
+  projects: {
+    path: '/projects/',
+    title: 'Projects: YouTube Auto-Like and True Sky Chart',
     description:
-      'Tap the heart once for a channel, and every video you open from that channel is liked for you. Free and open source.',
-    color: '#ffd23f',
-    preview: 'Tap the heart once: a large heart button on yellow',
+      'Free projects by Viacheslav Khromiak: YouTube Auto-Like, an extension for Chrome and Edge, and True Sky Chart, a live zodiac wheel with birth charts.',
+    color: '#e9e6df',
+    preview: 'My own projects: a list of three beside a circle with a slice for each',
   },
 }
 
+/** Client work, shown on the Work page. My own projects are on the Projects page. */
 export const projects: {
   image: string
   alt: string
@@ -90,6 +94,42 @@ export const projects: {
     title: 'State of Postgres',
     when: '2020',
     text: 'Survey results as a two-page React site, with 3D models animated in three.js.',
+  },
+]
+
+/** The overview at the top of the Projects page. A `url` starting with # is a section there.
+    Each project also gets a slice of the page's disc, in its own colours. */
+export const ownProjects: {
+  title: string
+  text: string
+  url: string
+  icon: string
+  color: string
+  iconColor: string
+}[] = [
+  {
+    title: 'YouTube Auto-Like',
+    text: 'Chrome and Edge extension that likes videos from the channels you choose',
+    url: '#auto-like',
+    icon: heart,
+    color: '#ffd23f',
+    iconColor: '#17130a',
+  },
+  {
+    title: 'True Sky Chart',
+    text: 'Live zodiac wheel with planet positions and birth charts',
+    url: '#sky',
+    icon: orbit,
+    color: '#1b3a4e',
+    iconColor: '#f0b541',
+  },
+  {
+    title: 'Runeterra Emote Disabler',
+    text: 'Python script that turns off emotes in Legends of Runeterra',
+    url: 'https://github.com/jTiKey/RuneterraEmoteDisabler',
+    icon: muted,
+    color: '#1c1d20',
+    iconColor: '#e9e6df',
   },
 ]
 

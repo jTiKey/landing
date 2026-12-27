@@ -1,6 +1,6 @@
 # landing
 
-Personal site: Home, Work, Music and Extension. Vue 3, Vue Router and Vite.
+Personal site: Home, Work, Music and Projects. Vue 3, Vue Router and Vite.
 
 ```sh
 npm install
