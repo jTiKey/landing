@@ -13,7 +13,7 @@ content:
       template: '{primary}.md'
       field: create
     view:
-      fields: [title, date, draft]
+      fields: [title, category, date, draft]
       primary: title
       sort: [date, title]
       default:
@@ -33,6 +33,12 @@ content:
         type: text
         description: One or two sentences for the blog list, search results and link previews.
         required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          # Add, rename or remove categories here. Posts keep the name they were saved with.
+          values: [Development, Music, Projects]
       - name: draft
         label: Draft
         type: boolean

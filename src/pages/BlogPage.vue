@@ -1,15 +1,43 @@
 <script setup lang="ts">
-import { posts, readableDate } from '@/posts'
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { blogLink, categories, posts, readableDate } from '@/posts'
+
+const route = useRoute()
+
+// The built page lists every post, so the address's category applies once Vue has taken over.
+const mounted = ref(false)
+onMounted(() => (mounted.value = true))
+
+const current = computed(() =>
+  mounted.value ? categories.find((category) => category === route.query.category) : undefined,
+)
+const shown = computed(() =>
+  current.value ? posts.filter((post) => post.category === current.value) : posts,
+)
 </script>
 
 <template>
   <div class="blog">
     <!-- The disc is the full stop after this word. -->
     <h1>Blog</h1>
+    <nav v-if="categories.length > 1" aria-label="Categories">
+      <RouterLink
+        v-for="category in [undefined, ...categories]"
+        :key="category ?? ''"
+        :to="blogLink(category)"
+        :class="{ current: category === current }"
+        :aria-current="category === current ? 'true' : undefined"
+        >{{ category ?? 'All' }}</RouterLink
+      >
+    </nav>
     <ul v-if="posts.length">
-      <li v-for="post in posts" :key="post.slug">
+      <li v-for="post in shown" :key="post.slug">
         <RouterLink :to="post.path">
-          <time :datetime="post.date">{{ readableDate(post.date) }}</time>
+          <p>
+            <time :datetime="post.date">{{ readableDate(post.date) }}</time>
+            <span v-if="post.category" class="category">{{ post.category }}</span>
+          </p>
           <div>
             <h2>{{ post.title }}</h2>
             <p>{{ post.description }}</p>
@@ -31,6 +59,35 @@ import { posts, readableDate } from '@/posts'
 h1 {
   font-size: var(--title);
   margin-bottom: clamp(48px, 7vw, 96px);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+nav a {
+  padding: 0.35em 1em;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+nav a.current {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.category {
+  display: block;
+  font-weight: 600;
 }
 
 li a {
@@ -59,6 +116,10 @@ li a:hover h2 {
 @media (max-width: 760px) {
   li a {
     grid-template-columns: 1fr;
+  }
+  .category {
+    display: inline;
+    margin-left: 0.6em;
   }
 }
 </style>

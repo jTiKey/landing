@@ -6,6 +6,7 @@ export interface PostMeta {
   title: string
   description: string
   date: string // 2027-01-31
+  category: string // empty if it has none
   draft: boolean
 }
 
@@ -31,6 +32,12 @@ export const posts: Post[] = Object.entries(metas)
     return meta ? [{ ...meta, slug, path: `${pages.blog.path}${slug}/` }] : []
   })
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+
+/** Every category in use. The choices offered in the editor are in .pages.yml. */
+export const categories = [...new Set(posts.map((post) => post.category))].filter(Boolean).sort()
+
+/** The blog list showing one category, or all posts. */
+export const blogLink = (category?: string) => ({ name: 'blog', query: category ? { category } : {} })
 
 export const findPost = (slug: unknown) => posts.find((post) => post.slug === slug)
 

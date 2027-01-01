@@ -33,12 +33,16 @@ Each post is a Markdown file in `src/posts/`. Its name is the address: `my-post.
 title: My post
 date: 2027-01-31
 description: One or two sentences for the blog list, search results and link previews
+category: Development
 draft: true
 ---
 ```
 
 Drafts show up in `npm run dev` and are left out of the build. To publish one, set `draft: false`.
 A post with a missing title, date or description stops the build, and the live site stays as it was.
+
+The category is optional. The blog shows buttons for the categories in use once there are two or
+more. The choices offered in the editor are listed in `.pages.yml`.
 
 To write in the browser, sign in to <https://app.pagescms.org> with GitHub and open this repository.
 Saving there commits to `master`, so it goes live. The form is set up in `.pages.yml`.

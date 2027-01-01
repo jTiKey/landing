@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { findPost, postHtml, readableDate } from '@/posts'
+import { blogLink, findPost, postHtml, readableDate } from '@/posts'
 
 const props = defineProps<{ slug: string }>()
 
@@ -13,6 +13,9 @@ const html = postHtml[props.slug]
     <!-- The disc sits beside the date, as a bullet. -->
     <p class="date">
       <time :datetime="post.date">{{ readableDate(post.date) }}</time>
+      <RouterLink v-if="post.category" class="category" :to="blogLink(post.category)">{{
+        post.category
+      }}</RouterLink>
       <strong v-if="post.draft"> (draft)</strong>
     </p>
     <h1>{{ post.title }}</h1>
@@ -30,6 +33,11 @@ article {
 .date {
   padding-left: 30px;
   line-height: 28px;
+}
+
+.category {
+  margin-left: 0.8em;
+  font-weight: 600;
 }
 
 h1 {

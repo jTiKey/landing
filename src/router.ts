@@ -33,6 +33,8 @@ export function createSiteRouter() {
       { path: '/:rest(.*)*', redirect: '/' },
     ],
     async scrollBehavior(to, from, saved) {
+      // Choosing a blog category changes the list in place.
+      if (to.name === 'blog' && from.name === 'blog') return saved ?? false
       // Hold the scroll position until the old page is out of sight, so it never jumps.
       if (from.name && from.name !== to.name) await pageHidden()
       return saved ?? (to.hash ? { el: to.hash } : { top: 0 })

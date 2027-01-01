@@ -6,6 +6,7 @@ description: >-
   you like.
 
   1111
+category: Development
 draft: true
 ---
 This post is a draft, so it only appears while running `npm run dev`. The published site leaves it out.

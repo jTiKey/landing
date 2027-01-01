@@ -121,6 +121,7 @@ function head(name: PageName, post?: Post) {
           headline: post.title,
           description,
           datePublished: post.date,
+          articleSection: post.category || undefined,
           url: site + path,
           author: { '@id': person['@id'] },
         },
@@ -175,6 +176,7 @@ const feed = () =>
       (post) =>
         `<item><title>${escape(post.title)}</title><link>${site}${post.path}</link>` +
         `<guid>${site}${post.path}</guid><pubDate>${new Date(post.date).toUTCString()}</pubDate>` +
+        (post.category ? `<category>${escape(post.category)}</category>` : '') +
         `<description>${escape(post.description)}</description></item>`,
     ),
     '</channel>',

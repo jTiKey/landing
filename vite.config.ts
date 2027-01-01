@@ -37,7 +37,9 @@ function blogPosts(): Plugin {
       }
       const parts = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/.exec(source)
       if (!parts) this.error(`${name}: must start with a title, date and description between --- lines`)
-      const { title, date, description, draft = false } = parts[1] ? (parse(parts[1]) ?? {}) : {}
+      const { title, date, description, category, draft = false } = parts[1]
+        ? (parse(parts[1]) ?? {})
+        : {}
       const hidden = building && draft
       if (!hidden) {
         if (!title || !description) this.error(`${name}: needs a title and a description`)
@@ -45,7 +47,13 @@ function blogPosts(): Plugin {
           this.error(`${name}: needs a date such as 2027-01-31`)
         }
       }
-      const meta = { title: String(title), date, description: String(description).trim(), draft }
+      const meta = {
+        title: String(title),
+        date,
+        description: String(description).trim(),
+        category: String(category ?? '').trim(),
+        draft,
+      }
       const value = new URLSearchParams(query).has('meta')
         ? hidden ? null : meta
         : hidden ? '' : marked.parse(parts[2] ?? '', { async: false })
