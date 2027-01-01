@@ -1,10 +1,13 @@
 ---
 title: A sample post to try the layout
 date: 2027-01-01
-description: Shows how headings, lists, quotes, code and images look. Delete it whenever you like.
+description: >-
+  Shows how headings, lists, quotes, code and images look. Delete it whenever
+  you like.
+
+  1111
 draft: true
 ---
-
 This post is a draft, so it only appears while running `npm run dev`. The published site leaves it out.
 
 ## Writing
