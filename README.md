@@ -1,6 +1,6 @@
 # landing
 
-Personal site: Home, Work, Music and Projects. Vue 3, Vue Router and Vite.
+Personal site: Home, Work, Music, Projects and Blog. Vue 3, Vue Router and Vite.
 
 ```sh
 npm install
@@ -10,7 +10,7 @@ npm run preview  # serve the build
 ```
 
 - `src/content.ts`: links, page titles, projects, reviews, skills, contributions and tracks
-- `src/assets/main.css`: each page's colours, letter width and disc position
+- `src/assets/main.css`: each page's colours and disc position
 - `src/components/SiteDisc.vue`: the circle shared by every page
 
 - `src/prerender.ts`: runs during the build; writes each page as full HTML with its search and
@@ -22,6 +22,26 @@ npm run preview  # serve the build
 The address `https://jtikey.com` is set once, as `site` in `src/content.ts`.
 
 `dist/` can go on any static host at the root of a domain.
+
+## Blog
+
+Each post is a Markdown file in `src/posts/`. Its name is the address: `my-post.md` opens at
+`/blog/my-post/`. It starts with these lines, followed by the text:
+
+```md
+---
+title: My post
+date: 2027-01-31
+description: One or two sentences for the blog list, search results and link previews
+draft: true
+---
+```
+
+Drafts show up in `npm run dev` and are left out of the build. To publish one, set `draft: false`.
+A post with a missing title, date or description stops the build, and the live site stays as it was.
+
+To write in the browser, sign in to <https://app.pagescms.org> with GitHub and open this repository.
+Saving there commits to `master`, so it goes live. The form is set up in `.pages.yml`.
 
 ## Publishing
 

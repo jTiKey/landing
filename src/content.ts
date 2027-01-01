@@ -25,7 +25,7 @@ export const links = {
   emotesHelp: 'https://github.com/jTiKey/RuneterraEmoteDisabler#troubleshooting',
 }
 
-export type PageName = 'home' | 'work' | 'music' | 'projects' | 'emotes'
+export type PageName = 'home' | 'work' | 'music' | 'projects' | 'emotes' | 'blog'
 
 export const pages: Record<
   PageName,
@@ -62,7 +62,7 @@ export const pages: Record<
     description:
       'Free projects by Viacheslav Khromiak: YouTube Auto-Like for Chrome and Edge, True Sky Chart, a live zodiac wheel, and Runeterra Emote Disabler for Windows.',
     color: '#e9e6df',
-    preview: 'My own projects: a list of three beside a circle with a slice for each',
+    preview: 'My projects: a list of three beside a circle with a slice for each',
   },
   emotes: {
     path: '/projects/emote-disabler/',
@@ -71,6 +71,14 @@ export const pages: Record<
       'Free Windows app that mutes your opponent’s emotes at the start of every Legends of Runeterra match. Open source, with nothing to install.',
     color: '#000000',
     preview: 'Runeterra Emote Disabler beside a white face with a crossed mouth, on black',
+  },
+  // Single posts use this colour and preview image too; the rest comes from their own files.
+  blog: {
+    path: '/blog/',
+    title: 'Blog: Viacheslav Khromiak (jTiKey)',
+    description: 'Posts by Viacheslav Khromiak, a Django and Vue developer who makes music as jTiKey.',
+    color: '#dcd6f0',
+    preview: 'The word Blog with a large violet circle as its full stop, on pale lavender',
   },
 }
 

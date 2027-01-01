@@ -36,7 +36,7 @@ const bands = [
       </div>
     </section>
 
-    <!-- Each band wears the colours and letter width of the page it opens. -->
+    <!-- Each band wears the colours of the page it opens. -->
     <nav class="bands" aria-label="Explore">
       <RouterLink
         v-for="band in bands"
@@ -194,19 +194,16 @@ h1 {
 .work {
   --b: #0c3b2e;
   --c: #62d49c;
-  --wdth: 100;
 }
 
 .music {
   --b: #220c13;
   --c: #ff7a69;
-  --wdth: 85;
 }
 
 .projects {
   --b: #e9e6df;
   --c: #1c1d20;
-  --wdth: 100;
 }
 
 @media (max-width: 760px) {

@@ -7,7 +7,7 @@ import EmoteFace from './EmoteFace.vue'
 import ProjectsFace from './ProjectsFace.vue'
 import RecordFace from './RecordFace.vue'
 
-const props = defineProps<{ page: PageName; leaving: boolean }>()
+const props = defineProps<{ page: PageName | 'post'; leaving: boolean }>()
 
 // The contents leave and arrive together with the page's own text.
 const face = computed(() => (props.leaving ? null : props.page))

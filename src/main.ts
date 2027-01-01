@@ -1,4 +1,4 @@
-import '@fontsource-variable/anybody/standard.css'
+import '@fontsource-variable/schibsted-grotesk/wght.css'
 import '@fontsource-variable/hanken-grotesk/wght.css'
 import './assets/main.css'
 

@@ -82,8 +82,8 @@ import { choose, chosen } from '@/spotify'
 }
 
 h1 {
-  font-size: clamp(5.5rem, 12vw, 13rem);
-  font-weight: 300;
+  font-size: clamp(5.5rem, 10vw, 12rem);
+  font-weight: 400;
   margin-bottom: 24px;
 }
 

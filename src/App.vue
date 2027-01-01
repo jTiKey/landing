@@ -10,15 +10,15 @@ import SpotifyPlayer from './components/SpotifyPlayer.vue'
 const route = useRoute()
 
 // The page whose design is showing. It changes only once the old page has faded out;
-// otherwise the old headings would switch to the new letter width while still visible.
-const page = ref(route.name as PageName)
+// otherwise the old headings would switch to the new colours while still visible.
+const page = ref(route.name as PageName | 'post')
 const leaving = ref(false)
 
 const year = new Date().getFullYear()
 
 function swapDesign() {
   leaving.value = false
-  page.value = route.name as PageName
+  page.value = route.name as PageName | 'post'
   announcePageHidden()
 }
 
@@ -57,20 +57,25 @@ useRouter().afterEach((to, from) => {
           :class="{ 'router-link-active': route.name === 'emotes' }"
           >Projects</RouterLink
         >
+        <RouterLink
+          :to="{ name: 'blog' }"
+          :class="{ 'router-link-active': route.name === 'post' }"
+          >Blog</RouterLink
+        >
       </nav>
     </header>
 
     <SiteDisc :page="page" :leaving="leaving" />
 
     <main ref="main" tabindex="-1">
-      <RouterView v-slot="{ Component }">
+      <RouterView v-slot="{ Component, route: shown }">
         <Transition
           name="page"
           mode="out-in"
           @before-leave="leaving = true"
           @after-leave="swapDesign"
         >
-          <component :is="Component" />
+          <component :is="Component" :key="shown.path" />
         </Transition>
       </RouterView>
     </main>
@@ -125,6 +130,10 @@ nav a[href^='/music'] {
 
 nav a[href^='/projects'] {
   --to: #e9e6df;
+}
+
+nav a[href^='/blog'] {
+  --to: #8f7be6;
 }
 
 /* Its own page has that same colour as background, where the pill would vanish. */
@@ -183,7 +192,7 @@ nav a.router-link-active::before {
   }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 430px) {
   header {
     font-size: 0.95rem;
     gap: 10px;

@@ -1,0 +1,43 @@
+# The blog editor at https://app.pagescms.org reads this file. Saving there commits to this repo.
+media:
+  input: public/img/blog
+  output: /img/blog
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/posts
+    # The file name is the post's address, so it stays the same when the title is edited.
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: description
+        label: Description
+        type: text
+        description: One or two sentences for the blog list, search results and link previews.
+        required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        description: Drafts stay off the site, but anyone who can see the repository can read them.
+        default: true
+      - name: body
+        label: Text
+        type: rich-text

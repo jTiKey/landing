@@ -33,7 +33,6 @@ body {
   --foot-ink: #f2ece3;
   --ink: #f2ece3;
   --disc: #2c426a;
-  --wdth: 88;
   --x: 73%;
   --y: calc(var(--hero) * 0.53);
   --d: min(42vw, var(--hero) * 0.72);
@@ -45,7 +44,6 @@ body {
   --foot-ink: #e2f2e6;
   --ink: #e2f2e6;
   --disc: #62d49c;
-  --wdth: 100;
   --x: 80%;
   --y: calc(var(--hero) * 0.7);
   --d: min(25vw, var(--hero) * 0.42);
@@ -57,7 +55,6 @@ body {
   --foot-ink: #fbeee6;
   --ink: #fbeee6;
   --disc: #140d10;
-  --wdth: 85;
   --x: 52%;
   --y: calc(var(--hero) * 0.6);
   --d: min(28vw, var(--hero) * 0.5);
@@ -69,7 +66,6 @@ body {
   --foot-ink: #e9e6df;
   --ink: #1c1d20;
   --disc: #1c1d20;
-  --wdth: 100;
   --x: 25%;
   --y: calc(var(--hero) * 0.53);
   --d: min(36vw, var(--hero) * 0.62);
@@ -81,17 +77,40 @@ body {
   --foot-ink: #fff;
   --ink: #fff;
   --disc: #fff;
-  --wdth: 90;
   --x: 75%;
   --y: calc(var(--hero) * 0.47);
   --d: min(34vw, var(--hero) * 0.56);
 }
 
+.site[data-page='blog'],
+.site[data-page='post'] {
+  --bg: #dcd6f0;
+  --foot: #221a3d;
+  --foot-ink: #ece8fa;
+  --ink: #221a3d;
+  --disc: #5b3fd6;
+}
+
+/* The full stop after the page's title, which is --title tall and starts 130px down. */
+.site[data-page='blog'] {
+  --title: clamp(5.5rem, 21vw, 19rem);
+  --d: calc(var(--title) * 0.24);
+  --x: calc(var(--gutter) + var(--title) * 2.3);
+  --y: calc(130px + var(--title) * 0.738);
+}
+
+/* A bullet beside the date, at the edge of the text column. */
+.site[data-page='post'] {
+  --edge: max(var(--gutter), 50% - 360px);
+  --d: 18px;
+  --x: calc(var(--edge) + 9px);
+  --y: 144px;
+}
+
 h1,
 h2,
 h3 {
-  font-family: 'Anybody Variable', 'Arial Black', sans-serif;
-  font-stretch: calc(var(--wdth) * 1%);
+  font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -207,6 +226,14 @@ ul {
   .site[data-page='emotes'] {
     --d: min(48vw, 220px);
     --x: 32%;
+  }
+  .site[data-page='blog'] {
+    --d: calc(var(--title) * 0.24);
+    --y: calc(130px + var(--title) * 0.738);
+  }
+  .site[data-page='post'] {
+    --d: 18px;
+    --y: 144px;
   }
   .hero {
     min-height: 0;

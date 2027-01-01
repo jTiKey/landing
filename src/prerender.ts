@@ -4,6 +4,7 @@ import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import App from './App.vue'
 import { links, pages, releases, site, type PageName } from './content'
+import { posts, postTitle, type Post } from './posts'
 import { createSiteRouter } from './router'
 
 const person = {
@@ -81,7 +82,17 @@ const about: Record<PageName, object[]> = {
       author: { '@id': person['@id'] },
     },
   ],
+  blog: [
+    {
+      '@type': 'Blog',
+      name: pages.blog.title,
+      url: site + pages.blog.path,
+      author: { '@id': person['@id'] },
+    },
+  ],
 }
+
+const feedPath = `${pages.blog.path}feed.xml`
 
 /** Sends visitors and search engines from a page's old address to its new one. */
 const moved = (to: string) => `<!DOCTYPE html>
@@ -99,14 +110,28 @@ const moved = (to: string) => `<!DOCTYPE html>
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-function head(name: PageName) {
-  const { path, title, description, color, preview } = pages[name]
-  const graph = { '@context': 'https://schema.org', '@graph': [person, ...about[name]] }
+function head(name: PageName, post?: Post) {
+  const { color, preview } = pages[name]
+  const { path, description } = post ?? pages[name]
+  const title = post ? postTitle(post) : pages[name].title
+  const subject = post
+    ? [
+        {
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description,
+          datePublished: post.date,
+          url: site + path,
+          author: { '@id': person['@id'] },
+        },
+      ]
+    : about[name]
+  const graph = { '@context': 'https://schema.org', '@graph': [person, ...subject] }
   const og = {
-    type: 'website',
+    type: post ? 'article' : 'website',
     site_name: 'Viacheslav Khromiak',
     url: site + path,
-    title,
+    title: post?.title ?? title,
     description,
     image: `${site}/og/${name}.jpg`,
     'image:width': '1200',
@@ -121,6 +146,9 @@ function head(name: PageName) {
     ...Object.entries(og).map(
       ([key, value]) => `<meta property="og:${key}" content="${escape(value)}">`,
     ),
+    ...(name === 'blog'
+      ? [`<link rel="alternate" type="application/rss+xml" title="Blog" href="${feedPath}">`]
+      : []),
     '<meta name="twitter:card" content="summary_large_image">',
     `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ')
@@ -133,6 +161,26 @@ async function body(path: string) {
   return renderToString(app)
 }
 
+/** For feed readers. */
+const feed = () =>
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '<channel>',
+    `<title>${escape(pages.blog.title)}</title>`,
+    `<link>${site}${pages.blog.path}</link>`,
+    `<description>${escape(pages.blog.description)}</description>`,
+    `<atom:link href="${site}${feedPath}" rel="self" type="application/rss+xml"/>`,
+    ...posts.map(
+      (post) =>
+        `<item><title>${escape(post.title)}</title><link>${site}${post.path}</link>` +
+        `<guid>${site}${post.path}</guid><pubDate>${new Date(post.date).toUTCString()}</pubDate>` +
+        `<description>${escape(post.description)}</description></item>`,
+    ),
+    '</channel>',
+    '</rss>\n',
+  ].join('\n')
+
 /** Every file to write into dist/, by name. `template` is the built index.html. */
 export async function prerender(template: string) {
   const bare = template
@@ -143,21 +191,27 @@ export async function prerender(template: string) {
     '404.html': template.replace('</head>', '  <meta name="robots" content="noindex">\n  </head>'),
     'extension/index.html': moved(`${pages.projects.path}#auto-like`),
     'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`,
+    [feedPath.slice(1)]: feed(),
     'sitemap.xml': [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       ...[
         ...Object.values(pages).map(({ path }) => path),
+        ...posts.map(({ path }) => path),
         links.extensionSite,
         links.extensionPrivacy,
       ].map((path) => `  <url><loc>${site}${path}</loc></url>`),
       '</urlset>\n',
     ].join('\n'),
   }
-  for (const [name, { path }] of Object.entries(pages)) {
+  const all: { name: PageName; path: string; post?: Post }[] = [
+    ...Object.entries(pages).map(([name, { path }]) => ({ name: name as PageName, path })),
+    ...posts.map((post) => ({ name: 'blog' as const, path: post.path, post })),
+  ]
+  for (const { name, path, post } of all) {
     const html = await body(path)
     files[`${path.slice(1)}index.html`] = bare
-      .replace('</head>', () => `  ${head(name as PageName)}\n  </head>`)
+      .replace('</head>', () => `  ${head(name, post)}\n  </head>`)
       .replace('<div id="app"></div>', () => `<div id="app">${html}</div>`)
   }
   return files

@@ -1,5 +1,6 @@
 import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 import { pages, type PageName } from './content'
+import { findPost, loadPost, postTitle } from './posts'
 import { pageHidden } from './state'
 import HomePage from './pages/HomePage.vue'
 
@@ -20,6 +21,13 @@ export function createSiteRouter() {
         name: 'emotes',
         component: () => import('./pages/EmotesPage.vue'),
       },
+      { path: pages.blog.path, name: 'blog', component: () => import('./pages/BlogPage.vue') },
+      {
+        path: `${pages.blog.path}:slug/`,
+        name: 'post',
+        component: () => import('./pages/PostPage.vue'),
+        props: true,
+      },
       // The Projects page's address before it had more than the extension.
       { path: '/extension/', redirect: { name: 'projects', hash: '#auto-like' } },
       { path: '/:rest(.*)*', redirect: '/' },
@@ -31,9 +39,19 @@ export function createSiteRouter() {
     },
   })
 
+  router.beforeEach(async (to) => {
+    if (to.name !== 'post') return
+    const post = findPost(to.params.slug)
+    if (!post) return { name: 'blog' }
+    await loadPost(post.slug)
+  })
+
   if (!import.meta.env.SSR) {
     router.afterEach((to) => {
-      const page = pages[to.name as PageName]
+      const post = to.name === 'post' && findPost(to.params.slug)
+      const page = post
+        ? { ...pages.blog, title: postTitle(post), description: post.description }
+        : pages[to.name as PageName]
       if (!page) return
       document.title = page.title
       document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
