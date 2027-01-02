@@ -58,6 +58,17 @@ const about: Record<PageName, object[]> = {
       author: { '@id': person['@id'] },
     },
     {
+      '@type': 'SoftwareApplication',
+      name: 'Comment Filter for Reddit',
+      description:
+        'Show, fold or remove pinned comments, moderators, bots and blocked accounts on Reddit.',
+      url: `${site}${pages.projects.path}#comment-filter`,
+      applicationCategory: 'BrowserApplication',
+      operatingSystem: 'Chrome',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      author: { '@id': person['@id'] },
+    },
+    {
       '@type': 'WebApplication',
       name: 'True Sky Chart',
       description:
@@ -202,6 +213,7 @@ export async function prerender(template: string) {
         ...posts.map(({ path }) => path),
         links.extensionSite,
         links.extensionPrivacy,
+        links.commentFilterPrivacy,
       ].map((path) => `  <url><loc>${site}${path}</loc></url>`),
       '</urlset>\n',
     ].join('\n'),

@@ -1,5 +1,5 @@
 // All links, page metadata and lists live here, so most edits need only this file.
-import { heart, muted, orbit } from './scenes'
+import { fold, heart, muted, orbit } from './scenes'
 
 /** Where the site is published. Canonical addresses, previews and the sitemap use it. */
 export const site = 'https://jtikey.com'
@@ -16,6 +16,7 @@ export const links = {
   extensionSite: '/like/',
   extensionSource: 'https://github.com/jTiKey/youtube-auto-liker',
   extensionPrivacy: '/like/privacy/',
+  commentFilterPrivacy: '/comment-filter/privacy/',
   sky: 'https://sky.jtikey.com/',
   skyZodiacs: 'https://sky.jtikey.com/zodiacs.html',
   // Always the newest release, as long as its file keeps this name.
@@ -60,9 +61,9 @@ export const pages: Record<
     path: '/projects/',
     title: 'Projects: YouTube Auto-Like and True Sky Chart',
     description:
-      'Free projects by Viacheslav Khromiak: YouTube Auto-Like for Chrome and Edge, True Sky Chart, a live zodiac wheel, and Runeterra Emote Disabler for Windows.',
+      'Free projects by Viacheslav Khromiak: YouTube Auto-Like for Chrome and Edge, Comment Filter for Reddit, True Sky Chart, a live zodiac wheel, and Runeterra Emote Disabler for Windows.',
     color: '#e9e6df',
-    preview: 'My projects: a list of three beside a circle with a slice for each',
+    preview: 'My projects: a list of four beside a circle with a slice for each',
   },
   emotes: {
     path: '/projects/emote-disabler/',
@@ -137,6 +138,14 @@ export const ownProjects: {
     icon: heart,
     color: '#ffd23f',
     iconColor: '#17130a',
+  },
+  {
+    title: 'Comment Filter for Reddit',
+    text: 'Chrome extension that folds or removes pinned, moderator, bot and blocked comments',
+    url: '#comment-filter',
+    icon: fold,
+    color: '#c93a00',
+    iconColor: '#fff',
   },
   {
     title: 'True Sky Chart',

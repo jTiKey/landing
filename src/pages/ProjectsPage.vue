@@ -110,6 +110,32 @@ const shots = [
       </p>
     </section>
 
+    <section id="comment-filter" class="section filter">
+      <div>
+        <h2>Comment Filter for Reddit</h2>
+        <p class="lead">
+          A Chrome extension that clears up Reddit threads. Show, fold or remove pinned comments,
+          moderators, bots and the accounts you have blocked.
+        </p>
+        <p>
+          Folded comments stay one click away. It works on the current Reddit design and on
+          old.reddit.com, with no ads or tracking, and nothing is sent to me.
+        </p>
+        <div class="actions">
+          <strong>Coming soon to the Chrome Web Store</strong>
+          <a :href="links.commentFilterPrivacy">Privacy policy</a>
+        </div>
+        <p class="note">Not affiliated with or endorsed by Reddit, Inc.</p>
+      </div>
+      <img
+        src="/img/projects/comment-filter.webp"
+        alt="A Reddit thread with its pinned comment folded into a small bar, beside the extension’s popup with Show, Fold and Remove buttons for each group"
+        width="1200"
+        height="750"
+        loading="lazy"
+      />
+    </section>
+
     <section id="sky" class="section sky">
       <div>
         <h2>True Sky Chart</h2>
@@ -301,20 +327,32 @@ h1 {
   margin-top: 40px;
 }
 
-/* The chart's own night blue and gold. */
+/* The pale and deep teal of the extension's store images. */
+.filter {
+  background: #edf3f3;
+  color: #17313c;
+}
+
+.filter,
 .sky {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 40px 64px;
   align-items: center;
+}
+
+/* The chart's own night blue and gold. */
+.sky {
   background: #10202b;
   color: #e6edf0;
 }
 
+.filter .lead,
 .sky .lead {
   margin: 20px 0 16px;
 }
 
+.filter .actions,
 .sky .actions {
   margin-top: 28px;
 }
@@ -324,10 +362,14 @@ h1 {
   color: #10202b;
 }
 
+.filter img,
 .sky img {
   width: 100%;
   height: auto;
   border-radius: 14px;
+}
+
+.sky img {
   box-shadow: 0 0 0 1px rgb(230 237 240 / 0.2);
 }
 
@@ -361,6 +403,7 @@ h1 {
     margin: 0;
   }
   .demo,
+  .filter,
   .sky,
   .emotes {
     grid-template-columns: 1fr;

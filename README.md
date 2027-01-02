@@ -17,6 +17,8 @@ npm run preview  # serve the build
   link preview tags, plus `sitemap.xml` and `robots.txt`
 - `public/like/`: the YouTube Auto-Like page and its privacy policy, as plain HTML. The policy is
   written in `PRIVACY.md` in the youtube-auto-liker repository, so update it there first
+- `public/comment-filter/`: the privacy policy of Comment Filter for Reddit, as plain HTML. The policy
+  is written in `store/PRIVACY.md` in the extension's repository, so update it there first
 - `public/og/`: the 1200×630 link preview images
 
 The address `https://jtikey.com` is set once, as `site` in `src/content.ts`.

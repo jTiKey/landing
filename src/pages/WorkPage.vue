@@ -94,6 +94,13 @@ const afterName = rest.join('Slava')
           </p>
         </div>
         <div>
+          <h3>Comment Filter for Reddit</h3>
+          <p>
+            A Chrome extension in JavaScript that folds or removes the comments you don’t want to see.
+            <RouterLink :to="{ name: 'projects', hash: '#comment-filter' }">See how it works</RouterLink>
+          </p>
+        </div>
+        <div>
           <h3>True Sky Chart</h3>
           <p>
             A live zodiac wheel with planet positions and birth charts, in the browser.
